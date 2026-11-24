@@ -18,23 +18,23 @@ const icons = {
 };
 
 const categories = [
-  { id: "kleidung", title: "Kleidung", icon: "clothes", summary: "Aktuell: Winterkleidung", search: ["kleidung", "bekleidung", "textilien", "winterkleidung", "sommerkleidung", "jacke", "winterjacke", "mantel", "wintermantel", "hose", "jeans", "pullover", "sweater", "hemd", "bluse", "shirt", "t-shirt", "kleid", "rock", "schal", "mütze", "handschuhe", "sportkleidung", "kinderkleidung"] },
-  { id: "schuhe", title: "Schuhe", icon: "shoes", summary: "Aktuell: Winterschuhe", search: ["schuhe", "schuh", "winterschuhe", "winterstiefel", "stiefel", "sportschuhe", "sneaker", "turnschuhe", "sandalen", "hausschuhe", "schneestiefel", "pumps"] },
-  { id: "hausrat", title: "Hausrat", icon: "home", summary: "Porzellan, Töpfe, Pfannen, Tücher", search: ["hausrat", "haushalt", "geschirr", "teller", "porzellan", "topf", "töpfe", "pfanne", "pfannen", "kochtopf", "bratpfanne", "schüssel", "besteck", "tasse", "becher", "glas", "gläser", "weinglas", "sektglas", "tuch", "handtuch", "handtücher", "duschtuch", "duschtücher", "badetuch", "heimtextilien", "bettwäsche", "kissen", "decke", "tischdecke", "matratze", "matratzen", "hygieneartikel"] },
-  { id: "buecher", title: "Bücher", icon: "book", summary: "Kann gespendet werden", search: ["buch", "bücher", "roman", "krimi", "bilderbuch", "kinderbuch", "sachbuch", "lexikon", "comic", "comics"] },
-  { id: "spielzeug", title: "Spielzeug", icon: "toy", summary: "Kann gespendet werden", search: ["spielzeug", "spielwaren", "puppe", "puppen", "lego", "bausteine", "baustein", "ball", "bälle", "spielball", "brettspiel", "gesellschaftsspiel", "puzzle", "kuscheltier", "stofftier", "spielzeugauto", "spielzeugautos", "teddy", "spiel"] },
-  { id: "moebel", title: "Möbel", icon: "furniture", summary: "Anfrage mit Fotos per E-Mail", search: ["möbel", "moebel", "sofa", "couch", "stuhl", "sessel", "schrank", "tisch", "bett", "regal", "kommode", "sideboard", "esstisch", "kleiderschrank", "bücherregal", "sitzbank"] },
-  { id: "elektrogeraete", title: "Elektrogeräte", icon: "plug", summary: "Werden nicht angenommen", search: ["elektro", "elektrogerät", "elektrogeräte", "elektronik", "elektronisch", "gerät", "geräte", "mikrowelle", "mikrowellen", "toaster", "kühlschrank", "gefrierschrank", "waschmaschine", "trockner", "staubsauger", "kaffeemaschine", "kaffeevollautomat", "wasserkocher", "mixer", "küchenmaschine", "föhn", "foehn", "bügeleisen", "fernseher", "tv", "radio", "computer", "laptop", "tablet", "handy", "smartphone", "drucker", "lampe", "leuchte", "bohrmaschine"] },
-  { id: "dekoration", title: "Dekoration", icon: "decor", summary: "Aktuell angenommen", search: ["deko", "dekoration", "dekoartikel", "dekogegenstand", "vase", "kerze", "kerzen", "kerzenhalter", "bilderrahmen", "wandbild", "bild", "figur", "dekofigur", "laterne", "tischdeko", "wohndeko"] }
+  { id: "kleidung", title: "Kleidung", icon: "clothes", image: "images/Kleidung.jpeg", status: "partial", summary: "Winterkleidung für Erwachsene und Kinder", search: ["kleidung", "bekleidung", "textilien", "winterkleidung", "sommerkleidung", "jacke", "winterjacke", "mantel", "wintermantel", "hose", "jeans", "pullover", "sweater", "hemd", "bluse", "shirt", "t-shirt", "kleid", "rock", "schal", "mütze", "handschuhe", "sportkleidung", "kinderkleidung"] },
+  { id: "schuhe", title: "Schuhe", icon: "shoes", image: "images/Schuhe.jpeg", status: "partial", summary: "Winterschuhe", search: ["schuhe", "schuh", "winterschuhe", "winterstiefel", "stiefel", "sportschuhe", "sneaker", "turnschuhe", "sandalen", "hausschuhe", "schneestiefel", "pumps"] },
+  { id: "hausrat", title: "Hausrat", icon: "home", image: "images/Haushalt (2).jpeg", status: "partial", summary: "Porzellan, Töpfe, Pfannen und Tücher", search: ["hausrat", "haushalt", "geschirr", "teller", "porzellan", "topf", "töpfe", "pfanne", "pfannen", "kochtopf", "bratpfanne", "schüssel", "besteck", "tasse", "becher", "glas", "gläser", "weinglas", "sektglas", "tuch", "handtuch", "handtücher", "duschtuch", "duschtücher", "badetuch", "heimtextilien", "bettwäsche", "kissen", "decke", "tischdecke", "matratze", "matratzen", "hygieneartikel"] },
+  { id: "buecher", title: "Bücher", icon: "book", image: "images/Bücher.jpeg", status: "accepted", summary: "Gut erhaltene Bücher", search: ["buch", "bücher", "roman", "krimi", "bilderbuch", "kinderbuch", "sachbuch", "lexikon", "comic", "comics"] },
+  { id: "spielzeug", title: "Spielzeug", icon: "toy", image: "images/Spielzeug.jpeg", status: "accepted", summary: "Gut erhaltenes Spielzeug", search: ["spielzeug", "spielwaren", "puppe", "puppen", "lego", "bausteine", "baustein", "ball", "bälle", "spielball", "brettspiel", "gesellschaftsspiel", "puzzle", "kuscheltier", "stofftier", "spielzeugauto", "spielzeugautos", "teddy", "spiel"] },
+  { id: "moebel", title: "Möbel", icon: "furniture", image: "images/fairestore.jpeg", status: "inquiry", summary: "Fotos ans Spendenlager senden", search: ["möbel", "moebel", "sofa", "couch", "stuhl", "sessel", "schrank", "tisch", "bett", "regal", "kommode", "sideboard", "esstisch", "kleiderschrank", "bücherregal", "sitzbank"] },
+  { id: "elektrogeraete", title: "Elektrogeräte", icon: "plug", image: "images/fairestore.jpeg", status: "rejected", summary: "", search: ["elektro", "elektrogerät", "elektrogeräte", "elektronik", "elektronisch", "gerät", "geräte", "mikrowelle", "mikrowellen", "toaster", "kühlschrank", "gefrierschrank", "waschmaschine", "trockner", "staubsauger", "kaffeemaschine", "kaffeevollautomat", "wasserkocher", "mixer", "küchenmaschine", "föhn", "foehn", "bügeleisen", "fernseher", "tv", "radio", "computer", "laptop", "tablet", "handy", "smartphone", "drucker", "lampe", "leuchte", "bohrmaschine"] },
+  { id: "dekoration", title: "Dekoration", icon: "decor", image: "images/Deko.jpeg", status: "accepted", summary: "Dekoartikel", search: ["deko", "dekoration", "dekoartikel", "dekogegenstand", "vase", "kerze", "kerzen", "kerzenhalter", "bilderrahmen", "wandbild", "bild", "figur", "dekofigur", "laterne", "tischdeko", "wohndeko"] }
 ];
 
 const locations = [
-  { id: "kalk", name: "fairstore Kalk", address: "Kalker Hauptstraße 177", postcode: "51103 Köln", phone: "0221 168566-87", tel: "+4922116856687", image: "images/standort-kalk.jpg", store: true, latitude: 50.9382088, longitude: 7.0039469 },
-  { id: "muelheim", name: "fairstore Mülheim", address: "Buchheimer Straße 46", postcode: "51063 Köln", phone: "0221 1683094-0", tel: "+4922116830940", image: "images/standort-muelheim.jpg", store: true, latitude: 50.9628479, longitude: 7.0024665 },
-  { id: "suedstadt", name: "fairstore Südstadt", address: "Severinstraße 57", postcode: "50678 Köln", phone: "0221 16822938", tel: "+4922116822938", image: "images/standort-suedstadt.jpg", store: true, latitude: 50.9241392, longitude: 6.958552 },
-  { id: "eigelstein", name: "fairstore Eigelstein", address: "Eigelstein 117", postcode: "50668 Köln", phone: "0221 56088503", tel: "+4922156088503", image: "images/standort-eigelstein.jpg", store: true, latitude: 50.9486331, longitude: 6.9566589 },
-  { id: "porz", name: "fairstore Porz", address: "Hermannstr. 1–3", postcode: "51143 Köln", phone: "02203 1868410", tel: "+4922031868410", image: "images/standort-porz.jpg", store: true, latitude: 50.8842583, longitude: 7.0580089 },
-  { id: "spendenlager", name: "Spendenlager Poll", address: "Poller Kirchweg 6", postcode: "Köln", phone: "0221 16889997", tel: "+4922116889997", image: "images/standort-spendenlager-poll.jpg", store: false }
+  { id: "kalk", name: "fairstore Kalk", address: "Kalker Hauptstraße 177", postcode: "51103 Köln", phone: "0221 168566-87", tel: "+4922116856687", image: "images/fairestore.jpeg", imageAlt: "Foto einer fairstore-Filiale", store: true, latitude: 50.9382088, longitude: 7.0039469 },
+  { id: "muelheim", name: "fairstore Mülheim", address: "Buchheimer Straße 46", postcode: "51063 Köln", phone: "0221 1683094-0", tel: "+4922116830940", image: "images/fairestore.jpeg", imageAlt: "Foto einer fairstore-Filiale", store: true, latitude: 50.9628479, longitude: 7.0024665 },
+  { id: "suedstadt", name: "fairstore Südstadt", address: "Severinstraße 57", postcode: "50678 Köln", phone: "0221 16822938", tel: "+4922116822938", image: "images/standort-suedstadt.jpeg", imageAlt: "Foto: fairstore Südstadt", store: true, latitude: 50.9241392, longitude: 6.958552 },
+  { id: "eigelstein", name: "fairstore Eigelstein", address: "Eigelstein 117", postcode: "50668 Köln", phone: "0221 56088503", tel: "+4922156088503", image: "images/standort-eigelstein.jpeg", imageAlt: "Foto: fairstore Eigelstein", store: true, latitude: 50.9486331, longitude: 6.9566589 },
+  { id: "porz", name: "fairstore Porz", address: "Hermannstr. 1–3", postcode: "51143 Köln", phone: "02203 1868410", tel: "+4922031868410", image: "images/standort-porz.jpeg", imageAlt: "Foto: fairstore Porz", store: true, latitude: 50.8842583, longitude: 7.0580089 },
+  { id: "spendenlager", name: "Spendenlager Poll", address: "Poller Kirchweg 6", postcode: "Köln", phone: "0221 16889997", tel: "+4922116889997", image: "images/Spendenannahme.jpeg", imageAlt: "Hinweis zur Spendenannahme", store: false }
 ];
 
 const faqs = [
@@ -54,10 +54,75 @@ function routeTo(path) {
   window.location.hash = `#${path}`;
 }
 
+function donationStatusLabel(status) {
+  const labels = {
+    accepted: "Aktuell angenommen",
+    partial: "Teilweise angenommen",
+    inquiry: "Vorher anfragen",
+    rejected: "Nicht angenommen"
+  };
+  return labels[status] || "Noch nicht bestätigt";
+}
+
+function donationStatusType(status) {
+  return status === "unknown" ? "partial" : status;
+}
+
+function donationCategoryInformation(id) {
+  const information = {
+    kleidung: { accepted: ["Winterkleidung für Erwachsene und Kinder"], acceptedNote: "", no: "Sommerbekleidung wird derzeit nicht angenommen." },
+    schuhe: { accepted: ["Winterschuhe"], acceptedNote: "", no: "Andere Schuharten sind in den vorliegenden Angaben zur aktuellen Annahme nicht bestätigt." },
+    hausrat: { accepted: ["Hausratartikel", "Porzellan", "Töpfe und Pfannen", "Hand- und Duschtücher"], acceptedNote: "", no: "Gläser sowie Wein- und Sektgläser werden momentan nicht angenommen." },
+    buecher: { accepted: ["Bücher"], acceptedNote: "", no: "Für Bücher sind keine besonderen Ausschlüsse genannt." },
+    spielzeug: { accepted: ["Spielzeug"], acceptedNote: "", no: "Für Spielzeug sind keine besonderen Ausschlüsse genannt." },
+    moebel: { accepted: [], acceptedNote: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.", no: "Bitte Möbel nicht unangekündigt abgeben." },
+    elektrogeraete: { accepted: [], acceptedNote: "Derzeit werden keine Elektrogeräte angenommen.", no: "Elektrogeräte werden nicht angenommen." },
+    dekoration: { accepted: ["Dekoartikel"], acceptedNote: "", no: "Weitere Ausschlüsse für Dekoartikel sind nicht bestätigt." }
+  };
+  return information[id];
+}
+
+function donationInformationGrid(info) {
+  const accepted = info.accepted.length
+    ? `<p>Zum Beispiel:</p><ul class="fact-list">${info.accepted.map(item => `<li>${item}</li>`).join("")}</ul>`
+    : `<p>${info.acceptedNote}</p>`;
+  return `<div class="detail-columns donation-information-grid">
+    <section class="card"><h2>Geeignete Spenden</h2>${accepted}</section>
+    <section class="card"><h2>Was wird nicht angenommen?</h2><p>${info.no}</p></section>
+    <section class="card"><h2>Zustand & Abgabe</h2><p>Spenden müssen gut erhalten, sauber und vollständig sein.</p><p>Pro Spende: ein blauer Sack oder eine Umzugskiste.</p></section>
+    <section class="card"><h2>Wo abgeben?</h2><p>Spenden dürfen nur während der jeweiligen Öffnungszeiten abgegeben werden: in den fünf fairstores oder im Spendenlager in Poll.</p><a href="#/standorte">Standorte ansehen</a></section>
+  </div>`;
+}
+
+function donationSummaryCard(category, info, title, headingTag, showCategoryLink) {
+  const image = category
+    ? `<img class="donation-summary-photo" src="${category.image}" alt="">`
+    : "";
+  const heading = `<${headingTag}>${title}</${headingTag}>`;
+  const dropoffHeading = info.status === "rejected" ? "Abgabe" : "Wo abgeben?";
+  const hoursNote = !["rejected", "inquiry"].includes(info.status) &&
+    !info.dropoff.toLocaleLowerCase("de").includes("öffnungszeiten")
+    ? "<p>Spenden dürfen nur während der jeweiligen Öffnungszeiten abgegeben werden.</p>"
+    : "";
+  const moreLink = showCategoryLink
+    ? `<a class="search-result-more" href="#/spenden/${category.id}">Alle Hinweise zur Kategorie ${category.title}</a>`
+    : "";
+  return `<article class="search-result-card donation-summary-card">
+    ${image}
+    <div class="donation-summary-content">
+      <div class="search-result-heading"><span class="search-result-status search-result-status--${donationStatusType(info.status)}">${info.label}</span>${heading}</div>
+      <p>${info.message}</p>
+      <div class="search-result-dropoff"><h3>${dropoffHeading}</h3><p>${info.dropoff}</p>${hoursNote}</div>
+      ${moreLink}
+    </div>
+  </article>`;
+}
+
 function categoryCard(category) {
-  return `<a class="category-card" href="#/spenden/${category.id}">
-    ${icon(category.icon)}
-    <span><h3>${category.title}</h3><p>${category.summary}</p></span>
+  return `<a class="category-card category-card--${category.status}" data-category-id="${category.id}" href="#/spenden/${category.id}">
+    <img class="category-photo" src="${category.image}" alt="">
+    <span class="category-card-content"><h3>${category.title}</h3>${category.summary ? `<p>${category.summary}</p>` : ""}
+    <span class="donation-status donation-status--${category.status}">${donationStatusLabel(category.status)}</span></span>
   </a>`;
 }
 
@@ -66,11 +131,13 @@ function locationCard(location) {
     ? "<p><strong>Öffnungszeiten</strong><br>Mo–Fr 10–18 Uhr<br>Samstag 10–16 Uhr</p>"
     : "<p><strong>Spendenannahme</strong><br>Mo–Fr 08:30–16 Uhr</p>";
   return `<a class="card address-card location-link" href="#/standorte/${location.id}">
-    <img class="location-photo" src="${location.image}" alt="Foto: ${location.name}">
-    <h3>${location.name}</h3>
-    <address>${location.address}<br>${location.postcode}</address>
-    ${hours}
-    <span class="phone">${location.phone}</span>
+    <img class="location-photo" src="${location.image}" alt="${location.imageAlt}">
+    <div class="location-card-content">
+      <h3>${location.name}</h3>
+      <address>${location.address}<br>${location.postcode}</address>
+      ${hours}
+      <span class="phone">${location.phone}</span>
+    </div>
   </a>`;
 }
 
@@ -119,35 +186,82 @@ function locationMap() {
 function pageHome() {
   return `<section class="hero">
     <p class="eyebrow">fairstore Köln</p>
-    <h1>Gutes weitergeben.<br>Fair einkaufen.</h1>
-    <div class="grid grid-two">
-      <a class="card feature-card" href="#/spenden">
-        <div>${icon("donation")}<div class="feature-copy"><h2>Ich möchte etwas spenden</h2><p>Bücher, Spielzeug, Winterkleidung, Winterschuhe, Hausrat &amp; Deko. Ein blauer Sack oder eine Umzugskiste; Abgabe in den fünf fairstores oder in Poll.</p></div></div>
-        <span class="button">Spenden entdecken</span>
-      </a>
-      <a class="card feature-card" href="#/faircard">
-        <div>${icon("card")}<div class="feature-copy"><h2>Ich möchte die faircard nutzen</h2><p>Bis zu 3 % Rabatt für alle; bis zu 30 % mit passendem Nachweis.</p></div></div>
-        <span class="button">faircard entdecken</span>
-      </a>
-    </div>
-    <div class="quick-links home-quick-links" aria-label="Schnelleinstieg">
-      <a class="quick-link" href="#/spenden/bedingungen">Spendenbedingungen</a>
-      <a class="quick-link" href="#/faircard/beantragen">faircard beantragen</a>
-      <a class="quick-link" href="#/standorte">Standorte finden</a>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <h1><span class="hero-red">Gut erhaltenes<br>weitergeben.</span><br><span class="hero-blue">Fair einkaufen.</span></h1>
+        <p class="lede">Der fairstore ist ein Secondhand-Kaufhaus in Köln, in dem du einkaufen und Sachspenden abgeben kannst.</p>
+      </div>
     </div>
   </section>
-  <section class="section-block">
-    <div class="section-heading"><h2>Öffnungszeiten</h2></div>
+  <section class="home-sortiment" aria-labelledby="home-sortiment-heading">
+    <h2 id="home-sortiment-heading">Entdecke unser Sortiment</h2>
+    <p>Unser Secondhandkaufhaus bietet alles, was das Herz begehrt: Bei uns findest du Bekleidung, Spielzeug, Dekoartikel, Hausrat und Heimtextilien. Außerdem gibt es Bücher, Musik, Filme, Taschen, Koffer, Rucksäcke und Möbel. Komm bei uns vorbei. Wir freuen uns auf deinen Besuch.</p>
+  </section>
+  <section class="home-hours" aria-labelledby="home-stores-heading">
+    <div class="section-heading"><h2 id="home-stores-heading">fairstores in den Kölner Veedeln</h2></div>
+    <div class="home-store-districts">
+      <details>
+        <summary>fairstore Kalk</summary>
+        <address>Kalker Hauptstraße 177<br>51103 Köln</address>
+      </details>
+      <details>
+        <summary>fairstore Mülheim</summary>
+        <address>Buchheimer Straße 46<br>51063 Köln</address>
+      </details>
+      <details>
+        <summary>fairstore Südstadt</summary>
+        <address>Severinstraße 57<br>50678 Köln</address>
+      </details>
+      <details>
+        <summary>fairstore Eigelstein</summary>
+        <address>Eigelstein 117<br>50668 Köln</address>
+      </details>
+      <details>
+        <summary>fairstore Porz</summary>
+        <address>Hermannstr. 1–3<br>51143 Köln</address>
+      </details>
+    </div>
+    <div class="section-heading"><h2 id="home-hours-heading">Öffnungszeiten</h2></div>
     <div class="grid grid-two">
-      <article class="card card-muted">
-        <h3>fairstores Köln</h3>
+      <article class="card">
+        <h3>Öffnungszeiten der fairstores Köln</h3>
         <p><strong>Montag bis Freitag</strong><br>10–18 Uhr</p>
         <p><strong>Samstag</strong><br>10–16 Uhr</p>
       </article>
       <article class="card">
-        <h3>Spendenlager Poll</h3>
+        <h3>Öffnungszeiten des Spendenlagers Poll</h3>
         <p><strong>Montag bis Freitag</strong><br>08:30–16 Uhr</p>
         <p class="muted">Öffnungszeiten für Spendenannahmen</p>
+      </article>
+    </div>
+  </section>
+  <div class="grid grid-two home-feature-grid">
+    <a class="card feature-card" href="#/spenden">
+      <div class="photo-placeholder" role="img" aria-label="Foto-Platzhalter"></div>
+      <div class="feature-copy"><h2>Ich möchte etwas spenden</h2><p>Was kann ich abgeben? Bedingungen, Kategorien und Abgabeorte.</p></div>
+      <span class="button">Spenden entdecken</span>
+    </a>
+    <a class="card feature-card" href="#/faircard">
+      <div class="photo-placeholder" role="img" aria-label="Foto-Platzhalter"></div>
+      <div class="feature-copy"><h2>Ich möchte die faircard nutzen</h2><p>Bis zu 3 % Rabatt für alle; bis zu 30 % mit passendem Nachweis.</p></div>
+      <span class="button">faircard entdecken</span>
+    </a>
+  </div>
+  <section class="section-block" aria-labelledby="home-about-heading">
+    <div class="section-heading"><h2 id="home-about-heading">Über fairstore</h2></div>
+    <div class="photo-placeholder about-photo-placeholder" role="img" aria-label="Foto-Platzhalter"></div>
+    <div class="grid grid-three">
+      <article class="card">
+        <h3>Nachhaltig in Köln</h3>
+        <p>Warenspenden aus dem Kölner Raum werden in den fairstores für Kölner angeboten. Die Wiederverwendung schont Ressourcen.</p>
+      </article>
+      <article class="card">
+        <h3>Faire Chancen</h3>
+        <p>Als Inklusionsbetrieb beschäftigt fairstore seit 2011 Menschen mit Schwerbehinderung und Menschen, die nach längerer Arbeitslosigkeit eine neue Perspektive suchen.</p>
+      </article>
+      <article class="card">
+        <h3>Gerechte Preise</h3>
+        <p>Secondhandware gibt es zu günstigen Preisen. Mit der faircard erhalten Menschen mit nachweislich geringem Einkommen je nach Ware bis zu 30 % Rabatt.</p>
       </article>
     </div>
   </section>
@@ -155,10 +269,7 @@ function pageHome() {
     <div class="section-heading"><h2>Häufige Fragen</h2></div>
     <div class="faq-list">${faqs.map((item, index) => `<details${index === 0 ? " open" : ""}><summary>${item.question}</summary><div class="faq-answer">${item.answer}</div></details>`).join("")}</div>
   </section>
-  <section class="section-block card card-muted">
-    <h2>Sortiment</h2>
-    <p>Damen-, Herren-, Sport- und Kinderbekleidung, Spielzeug, Dekoartikel, Hausrat, Heimtextilien, Bücher, Musik, Filme, Taschen, Koffer, Rucksäcke und Möbel.</p>
-  </section>`;
+  `;
 }
 
 function pageDonations() {
@@ -171,37 +282,33 @@ function pageDonations() {
       <button type="submit">Suchen</button>
     </form>
     <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
-    <div class="section-heading"><h2>Kategorien</h2></div>
-    <div class="category-grid">${categories.map(categoryCard).join("")}</div>
-    <div class="action-row section-block">
-      <a class="button button-secondary" href="#/spenden/bedingungen">Spendenbedingungen</a>
-      <a class="button" href="#/standorte">Standorte & Abgabe</a>
-      <a class="button button-secondary" href="#/spenden/pruefer">Spenden prüfen</a>
-    </div>`;
+    <section class="donation-categories" id="donation-categories" aria-labelledby="donation-categories-heading">
+      <div class="section-heading"><h2 id="donation-categories-heading">Kategorien</h2></div>
+      <div class="category-grid" id="category-grid">${categories.map(categoryCard).join("")}</div>
+    </section>`;
 }
 
 function pageDonationCategory(id) {
   const category = categories.find(item => item.id === id);
   if (!category) return pageDonations();
-  const summaries = {
-    kleidung: { accepted: ["Winterkleidung für Erwachsene und Kinder"], acceptedNote: "", no: "Sommerbekleidung wird derzeit nicht angenommen.", extra: "Abgabe in kleinen Mengen während der Öffnungszeiten." },
-    schuhe: { accepted: ["Winterschuhe"], acceptedNote: "", no: "Andere Schuharten sind in den vorliegenden Angaben zur aktuellen Annahme nicht bestätigt.", extra: "Abgabe in kleinen Mengen während der Öffnungszeiten." },
-    hausrat: { accepted: ["Hausratartikel", "Porzellan", "Töpfe und Pfannen", "Hand- und Duschtücher"], acceptedNote: "", no: "Gläser sowie Wein- und Sektgläser werden momentan nicht angenommen.", extra: "Abgabe in kleinen Mengen während der Öffnungszeiten." },
-    buecher: { accepted: ["Bücher"], acceptedNote: "", no: "Für Bücher sind keine besonderen Ausschlüsse genannt.", extra: "Abgabe in kleinen Mengen während der Öffnungszeiten." },
-    spielzeug: { accepted: ["Spielzeug"], acceptedNote: "", no: "Für Spielzeug sind keine besonderen Ausschlüsse genannt.", extra: "Abgabe in kleinen Mengen während der Öffnungszeiten." },
-    moebel: { accepted: [], acceptedNote: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.", no: "Bitte Möbel nicht unangekündigt abgeben.", extra: "Anfrage mit Fotos an spendenlager@diakonie-michaelshoven.de senden." },
-    elektrogeraete: { accepted: [], acceptedNote: "Elektrogeräte werden nicht angenommen.", no: "Elektrogeräte werden nicht angenommen.", extra: "Bitte keine Elektrogeräte abgeben." },
-    dekoration: { accepted: ["Dekoartikel"], acceptedNote: "", no: "Weitere Ausschlüsse für Dekoartikel sind nicht bestätigt.", extra: "Abgabe in kleinen Mengen während der Öffnungszeiten." }
-  };
-  const info = summaries[id];
+  const info = donationCategoryInformation(id);
+  let summary = donationSearchDetails(category, category.search[0]);
+  if (category.status === "partial") {
+    summary = {
+      status: category.status,
+      label: donationStatusLabel(category.status),
+      message: `Aktuell angenommen: ${info.accepted.join(", ")}. ${info.no}`,
+      dropoff: "Bitte frage vor der Abgabe beim fairstore nach, wenn dein Gegenstand hier nicht ausdrücklich als angenommen aufgeführt ist. Eine Abgabe ist nur während der Öffnungszeiten möglich."
+    };
+  } else {
+    summary.status = category.status;
+    summary.label = donationStatusLabel(category.status);
+  }
   return `<a class="back-link" href="#/spenden">← Zurück zu Spenden</a>
     <p class="eyebrow">Spenden · ${category.title}</p>
-    <h1>${category.title} spenden</h1>
-    <div class="detail-columns">
-      <section class="card"><h2>Geeignete Spenden</h2>${info.accepted.length ? `<ul class="fact-list">${info.accepted.map(item => `<li>${item}</li>`).join("")}</ul>` : `<p>${info.acceptedNote}</p>`}</section>
-      <section class="card"><h2>Was wird nicht angenommen?</h2><p>${info.no}</p></section>
-      <section class="card"><h2>Zustand & Abgabe</h2><p>Spenden müssen gut erhalten, sauber und vollständig sein. Pro Spende: ein blauer Sack oder eine Umzugskiste.</p><p>${info.extra}</p></section>
-      <section class="card"><h2>Wo abgeben?</h2><p>In den fünf fairstores während der Öffnungszeiten oder im Spendenlager in Poll.</p><a href="#/standorte">Standorte ansehen</a></section>
+    <div class="donation-result-group">
+      ${donationSummaryCard(category, summary, `${category.title} spenden`, "h1", false)}
+      ${donationInformationGrid(info)}
     </div>`;
 }
 
@@ -242,15 +349,14 @@ function pageFaircard() {
     <p class="eyebrow">faircard</p><h1>Die faircard – fair einkaufen für alle.</h1>
     <p class="lede">Die faircard bietet Einkaufsvorteile in allen fünf fairstores.</p>
     <div class="grid grid-two">
-      <section class="card"><span class="benefit-number">bis zu 3 %</span><h2>Rabatt für alle Kund:innen</h2><p>Der Rabatt gilt auf das Sortiment.</p></section>
-      <section class="card"><span class="benefit-number">bis zu 30 %</span><h2>Mit Nachweis</h2><p>Menschen mit nachweislich geringem Einkommen erhalten je nach Ware bis zu 30 % Rabatt.</p></section>
+      <section class="card"><h2>Bis zu 3 % Rabatt für alle Kund:innen</h2><p>Der Rabatt gilt auf das Sortiment.</p></section>
+      <section class="card"><h2>Bis zu 30 % Rabatt mit Nachweis</h2><p>Menschen mit nachweislich geringem Einkommen erhalten je nach Ware bis zu 30 % Rabatt.</p></section>
     </div>
     <div class="detail-columns">
       <section class="card"><h2>Wer kann sie bekommen?</h2><p>Alle Kund:innen können die faircard erhalten. Für den höheren Rabatt wird ein Nachweis über geringes Einkommen benötigt. Auch Student:innen können sie mit Student:innenausweis erhalten.</p></section>
       <section class="card"><h2>Nachweise</h2><ul class="fact-list"><li>Köln-Pass</li><li>Bewilligungsbescheid (ALG I, ALG II, Sozialgeld)</li><li>BAföG-/BAB-Bescheid</li><li>Wohngeldbescheid</li><li>Bescheid über Kindergeldzuschlag</li><li>Einkommensnachweis (Gehalt, Rente, Ausbildung)</li><li>Student:innenausweis</li></ul></section>
     </div>
-    <div class="action-row section-block"><a class="button" href="#/faircard/pruefen">Nachweis prüfen</a><a class="button button-secondary" href="#/faircard/beantragen">faircard beantragen</a></div>
-    <p class="status-note section-block">Die genannten Rabatte und Nachweise stammen aus den vorliegenden fairstore-Angaben. Bitte erkundige dich im fairstore, falls dein Nachweis hier nicht aufgeführt ist.</p>`;
+    <div class="action-row section-block"><a class="button" href="#/faircard/beantragen">faircard beantragen</a></div>`;
 }
 
 function pageFaircardCheck() {
@@ -422,7 +528,7 @@ function render() {
 
   app.innerHTML = html;
   const currentPath = `/${section}${sub ? `/${sub}` : ""}`;
-  document.querySelectorAll(".primary-navigation a").forEach(link => {
+  document.querySelectorAll(".primary-navigation a, .mobile-tab-bar a").forEach(link => {
     const path = link.dataset.route;
     const active = path === currentPath || (path !== "/" && currentPath.startsWith(`${path}/`));
     if (active) link.setAttribute("aria-current", "page");
@@ -436,7 +542,7 @@ function donationSearchDetails(category, query) {
   if (query.includes("matrat")) {
     return {
       status: "rejected",
-      label: "Nicht angenommen",
+      label: donationStatusLabel("rejected"),
       message: "Große Hygieneartikel wie Matratzen, die nicht in der Waschmaschine gereinigt werden können, werden nicht angenommen.",
       dropoff: "Bitte nicht abgeben."
     };
@@ -460,7 +566,7 @@ function donationSearchDetails(category, query) {
   if (category.id === "elektrogeraete") {
     return {
       status: "rejected",
-      label: "Nicht angenommen",
+      label: donationStatusLabel("rejected"),
       message: "Elektrogeräte werden nicht angenommen.",
       dropoff: "Bitte nicht abgeben."
     };
@@ -468,7 +574,7 @@ function donationSearchDetails(category, query) {
   if (category.id === "hausrat" && (query.includes("glas") || query.includes("gläser"))) {
     return {
       status: "rejected",
-      label: "Momentan nicht angenommen",
+      label: donationStatusLabel("rejected"),
       message: "Gläser sowie Wein- und Sektgläser werden momentan nicht angenommen.",
       dropoff: "Bitte nicht abgeben."
     };
@@ -476,7 +582,7 @@ function donationSearchDetails(category, query) {
   if (category.id === "kleidung" && query.includes("sommer")) {
     return {
       status: "rejected",
-      label: "Momentan nicht angenommen",
+      label: donationStatusLabel("rejected"),
       message: "Sommerbekleidung wird momentan nicht angenommen.",
       dropoff: "Bitte nicht abgeben."
     };
@@ -484,7 +590,7 @@ function donationSearchDetails(category, query) {
   if (category.id === "kleidung" && !query.includes("winter")) {
     return {
       status: "unknown",
-      label: "Nur teilweise angenommen",
+      label: donationStatusLabel("partial"),
       message: "Aktuell wird Winterkleidung angenommen. Ob andere Kleidung angenommen wird, ist nicht bestätigt.",
       dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
     };
@@ -492,7 +598,7 @@ function donationSearchDetails(category, query) {
   if (category.id === "schuhe" && !query.includes("winter")) {
     return {
       status: "unknown",
-      label: "Nur teilweise angenommen",
+      label: donationStatusLabel("partial"),
       message: "Aktuell werden Winterschuhe angenommen. Ob andere Schuharten angenommen werden, ist nicht bestätigt.",
       dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
     };
@@ -500,25 +606,33 @@ function donationSearchDetails(category, query) {
   if (category.id === "moebel") {
     return {
       status: "inquiry",
-      label: "Vorher anfragen",
+      label: donationStatusLabel("inquiry"),
       message: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.",
       dropoff: '<a href="mailto:spendenlager@diakonie-michaelshoven.de">Möbelanfrage an das Spendenlager senden</a>.'
     };
   }
   return {
     status: "accepted",
-    label: "Aktuell angenommen",
-    message: "Diese Spendenart wird aktuell angenommen. Sie muss gut erhalten, sauber und vollständig sein.",
+    label: donationStatusLabel("accepted"),
+    message: "Diese Spendenart wird aktuell angenommen. Der Gegenstand muss gut erhalten, sauber und vollständig sein.",
     dropoff: "In einem der fünf fairstores oder im Spendenlager Poll. Abgabe in kleinen Mengen (ein Sack oder eine Kiste) während der Öffnungszeiten."
   };
 }
 
 function showDonationResults(query) {
   const container = document.querySelector("#search-results");
+  const input = document.querySelector("#donation-query");
+  const categoryGrid = document.querySelector("#category-grid");
+  const categorySection = document.querySelector("#donation-categories");
   if (!container) return;
   const normalized = String(query || "").trim().toLocaleLowerCase("de");
   if (!normalized) {
     container.innerHTML = "";
+    if (input) input.dataset.status = "";
+    if (categoryGrid) categoryGrid.querySelectorAll(".category-card").forEach(card => {
+      card.hidden = false;
+    });
+    if (categorySection) categorySection.hidden = false;
     return;
   }
   const normalizeTerm = value => value.toLocaleLowerCase("de")
@@ -532,15 +646,26 @@ function showDonationResults(query) {
     return searchTerms.some(searchTerm => normalizedTerm.startsWith(searchTerm));
   }));
   const results = matches.length ? matches : [null];
+  if (categoryGrid) {
+    const matchedIds = new Set(matches.map(category => category.id));
+    const cards = [...categoryGrid.querySelectorAll(".category-card")];
+    cards.forEach(card => {
+      card.hidden = matchedIds.has(card.dataset.categoryId);
+    });
+    if (categorySection) categorySection.hidden = matches.length > 0 && cards.every(card => card.hidden);
+  }
+  if (input) {
+    const firstResult = donationSearchDetails(results[0], normalized);
+    input.dataset.status = donationStatusType(firstResult.status);
+  }
   container.innerHTML = `<div class="search-results-list">${results.map(category => {
     const info = donationSearchDetails(category, normalized);
     const title = category ? category.title : normalized.includes("matrat") ? "Matratzen" : normalized.includes("hygieneartikel") ? "Hygieneartikel" : "Keine passende Kategorie gefunden";
-    return `<article class="search-result-card">
-      <div class="search-result-heading"><span class="search-result-status search-result-status--${info.status}">${info.label}</span><h2>${title}</h2></div>
-      <p>${info.message}</p>
-      <div class="search-result-dropoff"><h3>${info.status === "rejected" ? "Abgabe" : "Wo abgeben?"}</h3><p>${info.dropoff}</p>${["rejected", "inquiry"].includes(info.status) ? "" : '<a href="#/standorte">Standorte und Öffnungszeiten ansehen</a>'}</div>
-      ${category ? `<a class="search-result-more" href="#/spenden/${category.id}">Alle Hinweise zur Kategorie ${category.title}</a>` : ""}
-    </article>`;
+    const detailInfo = category ? donationCategoryInformation(category.id) : null;
+    return `<div class="donation-result-group">
+      ${donationSummaryCard(category, info, title, "h2", Boolean(category))}
+      ${detailInfo ? donationInformationGrid(detailInfo) : ""}
+    </div>`;
   }).join("")}</div>`;
 }
 
@@ -620,6 +745,12 @@ app.addEventListener("submit", event => {
   if (event.target.id === "faircard-check") {
     event.preventDefault();
     faircardResult(new FormData(event.target).get("proof"));
+  }
+});
+
+app.addEventListener("input", event => {
+  if (event.target.id === "donation-query") {
+    showDonationResults(event.target.value);
   }
 });
 

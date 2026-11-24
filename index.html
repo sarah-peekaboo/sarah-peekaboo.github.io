@@ -2,7 +2,7 @@
 <html lang="de">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Finde heraus, welche Spenden fairstore Köln annimmt und wie du die faircard nutzen kannst.">
     <title>fairstore Köln – Gutes weitergeben. Fair einkaufen.</title>
@@ -11,7 +11,9 @@
   <body>
     <a class="skip-link" href="#app">Zum Inhalt springen</a>
     <header class="site-header">
-      <a class="brand" href="#/" aria-label="fairstore Köln – Startseite">fair<span>store</span></a>
+      <a class="brand" href="#/" aria-label="fairstore Köln – Startseite">
+        <img src="images/logo.png" alt="fairstore – Dein Kölner Secondhand-Kaufhaus">
+      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menü</button>
       <nav id="primary-navigation" class="primary-navigation" aria-label="Hauptnavigation">
         <a href="#/" data-route="/">Start</a>
@@ -21,6 +23,24 @@
         <a href="#/faq" data-route="/faq">FAQ / Hilfe</a>
       </nav>
     </header>
+    <nav class="mobile-tab-bar" aria-label="App-Navigation">
+      <a href="#/" data-route="/" aria-label="Start">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>
+        <span>Start</span>
+      </a>
+      <a href="#/spenden" data-route="/spenden" aria-label="Spenden">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M4 8h16l-1 12H5L4 8Z"/><path d="M9 8V5h6v3m-6 5h6"/></svg>
+        <span>Spenden</span>
+      </a>
+      <a href="#/faircard" data-route="/faircard" aria-label="faircard">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/></svg>
+        <span>faircard</span>
+      </a>
+      <a href="#/standorte" data-route="/standorte" aria-label="Standorte">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>
+        <span>Standorte</span>
+      </a>
+    </nav>
     <main id="app" tabindex="-1">
       <div id="app-root"></div>
     </main>
