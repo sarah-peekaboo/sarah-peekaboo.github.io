@@ -18,23 +18,103 @@ const icons = {
 };
 
 const categories = [
-  { id: "kleidung", title: "Kleidung", icon: "clothes", image: "images/Kleidung.jpeg", status: "partial", summary: "Winterkleidung für Erwachsene und Kinder", search: ["kleidung", "bekleidung", "textilien", "winterkleidung", "sommerkleidung", "jacke", "winterjacke", "mantel", "wintermantel", "hose", "jeans", "pullover", "sweater", "hemd", "bluse", "shirt", "t-shirt", "kleid", "rock", "schal", "mütze", "handschuhe", "sportkleidung", "kinderkleidung"] },
-  { id: "schuhe", title: "Schuhe", icon: "shoes", image: "images/Schuhe.jpeg", status: "partial", summary: "Winterschuhe", search: ["schuhe", "schuh", "winterschuhe", "winterstiefel", "stiefel", "sportschuhe", "sneaker", "turnschuhe", "sandalen", "hausschuhe", "schneestiefel", "pumps"] },
-  { id: "hausrat", title: "Hausrat", icon: "home", image: "images/Haushalt (2).jpeg", status: "partial", summary: "Porzellan, Töpfe, Pfannen und Tücher", search: ["hausrat", "haushalt", "geschirr", "teller", "porzellan", "topf", "töpfe", "pfanne", "pfannen", "kochtopf", "bratpfanne", "schüssel", "besteck", "tasse", "becher", "glas", "gläser", "weinglas", "sektglas", "tuch", "handtuch", "handtücher", "duschtuch", "duschtücher", "badetuch", "heimtextilien", "bettwäsche", "kissen", "decke", "tischdecke", "matratze", "matratzen", "hygieneartikel"] },
-  { id: "buecher", title: "Bücher", icon: "book", image: "images/Bücher.jpeg", status: "accepted", summary: "Gut erhaltene Bücher", search: ["buch", "bücher", "roman", "krimi", "bilderbuch", "kinderbuch", "sachbuch", "lexikon", "comic", "comics"] },
-  { id: "spielzeug", title: "Spielzeug", icon: "toy", image: "images/Spielzeug.jpeg", status: "accepted", summary: "Gut erhaltenes Spielzeug", search: ["spielzeug", "spielwaren", "puppe", "puppen", "lego", "bausteine", "baustein", "ball", "bälle", "spielball", "brettspiel", "gesellschaftsspiel", "puzzle", "kuscheltier", "stofftier", "spielzeugauto", "spielzeugautos", "teddy", "spiel"] },
-  { id: "moebel", title: "Möbel", icon: "furniture", image: "images/fairestore.jpeg", status: "inquiry", summary: "Fotos ans Spendenlager senden", search: ["möbel", "moebel", "sofa", "couch", "stuhl", "sessel", "schrank", "tisch", "bett", "regal", "kommode", "sideboard", "esstisch", "kleiderschrank", "bücherregal", "sitzbank"] },
-  { id: "elektrogeraete", title: "Elektrogeräte", icon: "plug", image: "images/fairestore.jpeg", status: "rejected", summary: "", search: ["elektro", "elektrogerät", "elektrogeräte", "elektronik", "elektronisch", "gerät", "geräte", "mikrowelle", "mikrowellen", "toaster", "kühlschrank", "gefrierschrank", "waschmaschine", "trockner", "staubsauger", "kaffeemaschine", "kaffeevollautomat", "wasserkocher", "mixer", "küchenmaschine", "föhn", "foehn", "bügeleisen", "fernseher", "tv", "radio", "computer", "laptop", "tablet", "handy", "smartphone", "drucker", "lampe", "leuchte", "bohrmaschine"] },
-  { id: "dekoration", title: "Dekoration", icon: "decor", image: "images/Deko.jpeg", status: "accepted", summary: "Dekoartikel", search: ["deko", "dekoration", "dekoartikel", "dekogegenstand", "vase", "kerze", "kerzen", "kerzenhalter", "bilderrahmen", "wandbild", "bild", "figur", "dekofigur", "laterne", "tischdeko", "wohndeko"] }
+  {
+    id: "kleidung", title: "Kleidung", icon: "clothes", image: "images/Kleidung.jpg",
+    status: "partial", summary: "Winterkleidung für Erwachsene und Kinder",
+    search: [
+      "Kleidung", "Klamotten", "Bekleidung", "Anziehsachen", "Textilien", "T-Shirts", "Hemden", "Blusen", "Pullover", "Hoodies", "Hosen", "Jeans", "Kleider", "Röcke", "Jacken", "Mäntel", "Unterwäsche", "Socken", "Schlafanzüge", "Sportkleidung", "Kinderkleidung", "Babykleidung", "Damenkleidung", "Herrenkleidung",
+      "Winterkleidung", "Winterbekleidung", "Winterjacken", "Wintermantel", "Daunenjacken", "Steppjacken", "Parka", "Wollmantel", "Wolljacke", "Fleecejacke", "Winterpullover", "Thermokleidung", "Thermounterwäsche", "Skikleidung", "Schneeanzug", "Schneehose", "gefütterte Hose",
+      "Kleindung", "Kledung", "Pullower", "Pulliwer", "Tshirt", "T Shirt", "Winterjakke", "Wintrjacke",
+      "Sweater", "Shirt", "T-shirt", "Schal", "Mütze", "Handschuhe", "Winterjacke", "Winterpullover"
+    ],
+    acceptedSearchTerms: [
+      "Winterkleidung", "Winterbekleidung", "Winterjacken", "Wintermantel", "Daunenjacken", "Steppjacken", "Parka", "Wollmantel", "Wolljacke", "Fleecejacke", "Winterpullover", "Thermokleidung", "Thermounterwäsche", "Skikleidung", "Schneeanzug", "Schneehose", "gefütterte Hose", "Winterjakke", "Wintrjacke", "Winterjacke"
+    ],
+    rejectedSearchTerms: ["Sommerbekleidung", "Sommerkleidung"]
+  },
+  {
+    id: "schuhe", title: "Schuhe", icon: "shoes", image: "images/Schuhe.jpg",
+    status: "partial", summary: "Winterschuhe",
+    search: [
+      "Schuhe", "Schuhwerk", "Sneaker", "Turnschuhe", "Sportschuhe", "Laufschuhe", "Halbschuhe", "Ballerinas", "Pumps", "Sandalen", "Hausschuhe", "Arbeitsschuhe", "Wanderschuhe", "Gummistiefel", "Stiefel", "Stiefeletten", "Kinderschuhe", "Babyschuhe", "Damenschuhe", "Herrenschuhe",
+      "Winterschuhe", "Winterstiefel", "Winterboots", "Schneestiefel", "gefütterte Schuhe", "gefütterte Stiefel", "warme Schuhe", "Thermostiefel", "Winterwanderschuhe",
+      "Schue", "Schuche", "Schueh", "Snaker", "Sneekers", "Sniker", "Stieffel", "Stifel", "Wintershuhe",
+      "Schuh", "Winterschuh"
+    ],
+    acceptedSearchTerms: [
+      "Winterschuhe", "Winterstiefel", "Winterboots", "Schneestiefel", "gefütterte Schuhe", "gefütterte Stiefel", "warme Schuhe", "Thermostiefel", "Winterwanderschuhe", "Wintershuhe", "Winterschuh"
+    ]
+  },
+  {
+    id: "hausrat", title: "Hausrat", icon: "home", image: "images/Haushalt (2).jpg",
+    status: "partial", summary: "Porzellan, Töpfe, Pfannen und Tücher",
+    search: [
+      "Hausrat", "Haushaltswaren", "Küchenutensilien", "Geschirr", "Teller", "Tassen", "Becher", "Gläser", "Schüsseln", "Schalen", "Besteck", "Messer", "Gabeln", "Löffel", "Töpfe", "Pfannen", "Auflaufformen", "Backformen", "Schneidebretter", "Thermoskannen", "Karaffen", "Vorratsdosen", "Küchenhelfer", "Vasen", "Körbe", "Aufbewahrungsboxen", "Wäschekörbe", "Handtücher", "Bettwäsche", "Bettlaken", "Bettbezüge", "Decken", "Vorhänge", "Gardinen", "Tischdecken", "Werkzeug",
+      "Geschir", "Geschier", "Tase", "Pfane", "Bettwasche", "Bettwäshe",
+      "Hausratartikel", "Haushalt", "Geschirr", "Porzellan", "Topf", "Pfanne", "Kochtopf", "Bratpfanne", "Schüssel", "Tasse", "Glas", "Weinglas", "Sektglas", "Tuch", "Handtuch", "Duschtuch", "Duschtücher", "Badetuch", "Heimtextilien", "Kissen", "Decke", "Tischdecke", "Matratze", "Matratzen", "Hygieneartikel"
+    ],
+    acceptedSearchTerms: ["Porzellan", "Topf", "Töpfe", "Pfanne", "Pfannen", "Pfane", "Handtuch", "Handtücher", "Duschtuch", "Duschtücher"],
+    rejectedSearchTerms: ["Glas", "Gläser", "Weinglas", "Sektglas"]
+  },
+  {
+    id: "buecher", title: "Bücher", icon: "book", image: "images/Bücher.jpg",
+    status: "accepted", summary: "Gut erhaltene Bücher",
+    search: [
+      "Bücher", "Buch", "Lesestoff", "Romane", "Krimis", "Thriller", "Fantasybücher", "Liebesromane", "Kinderbücher", "Bilderbücher", "Jugendbücher", "Sachbücher", "Fachbücher", "Kochbücher", "Ratgeber", "Reiseführer", "Wörterbücher", "Lexika", "Schulbücher", "Lernbücher", "Märchenbücher", "Comics", "Graphic Novels", "Mangas", "Biografien", "Bildbände", "Taschenbücher", "Hörbücher",
+      "Büher", "Buecher", "Bücker", "Kinderbüher", "Kinder Buecher",
+      "Roman", "Krimi", "Bilderbuch", "Kinderbuch", "Sachbuch", "Lexikon", "Comic"
+    ]
+  },
+  {
+    id: "spielzeug", title: "Spielzeug", icon: "toy", image: "images/Spielzeug.jpg",
+    status: "accepted", summary: "Gut erhaltenes Spielzeug",
+    search: [
+      "Spielzeug", "Spielsachen", "Kinderspielzeug", "Babyspielzeug", "Kuscheltiere", "Stofftiere", "Teddybären", "Puppen", "Puppenhäuser", "Puppenkleidung", "Actionfiguren", "Lego", "Duplo", "Bausteine", "Bauklötze", "Puzzle", "Puzzles", "Brettspiele", "Gesellschaftsspiele", "Kartenspiele", "Würfelspiele", "Lernspiele", "Spielautos", "Eisenbahnen", "Spielküchen", "Kaufläden", "Kinderfahrzeuge", "Bobbycars", "Laufräder", "Holzspielzeug", "Bastelspielzeug",
+      "Spielzeig", "Spielzueg", "Kuscheltire", "Leggo", "Leego", "Puzzel", "Pussle",
+      "Spielwaren", "Kuscheltier", "Stofftier", "Puppe", "Baustein", "Ball", "Bälle", "Spielball", "Brettspiel", "Gesellschaftsspiel", "Spielzeugauto", "Spielzeugautos", "Teddy", "Spiel"
+    ]
+  },
+  {
+    id: "moebel", title: "Möbel", icon: "furniture", image: "images/Möbel.jpg",
+    status: "inquiry", summary: "Fotos ans Spendenlager senden",
+    search: [
+      "Möbel", "Mobiliar", "Einrichtungsgegenstände", "Sofa", "Couch", "Sessel", "Stühle", "Esstisch", "Couchtisch", "Beistelltisch", "Schreibtisch", "Regale", "Bücherregal", "Wandregal", "Schrank", "Kleiderschrank", "Kommode", "Sideboard", "Vitrine", "Nachttisch", "Bett", "Einzelbett", "Doppelbett", "Kinderbett", "Lattenrost", "Bettgestell", "Küchenmöbel", "Garderobe", "Schuhschrank", "Schuhregal", "Bürostuhl", "Gartenmöbel", "Balkonmöbel",
+      "Mobel", "Schranck", "Regaal", "Reagal", "Komode", "Komodee",
+      "Moebel", "Stuhl", "Tisch", "Regal", "Bücherschrank", "Sitzbank"
+    ]
+  },
+  {
+    id: "elektrogeraete", title: "Elektrogeräte", icon: "plug", image: "images/fairestore.jpg",
+    status: "rejected", summary: "",
+    search: [
+      "Elektrogeräte", "Elektronik", "Haushaltsgeräte", "Küchengeräte", "Kaffeemaschine", "Kaffeevollautomat", "Wasserkocher", "Toaster", "Mikrowelle", "Mixer", "Handmixer", "Standmixer", "Pürierstab", "Küchenmaschine", "Föhn", "Haartrockner", "Lockenstab", "Glätteisen", "Bügeleisen", "Staubsauger", "Ventilator", "Heizlüfter", "Nähmaschine", "Radio", "Stereoanlage", "Lautsprecher", "CD-Player", "DVD-Player", "Plattenspieler", "Fernseher", "Computer", "PC", "Laptop", "Drucker", "Tastatur", "Maus", "Kopfhörer", "Headset", "Ladegeräte", "Spielkonsolen", "Digitalkamera", "Handy", "Smartphone", "Tablet",
+      "Elektrogerähte", "Elektro Geräte", "Kaffe Maschine", "Kaffeemaschiene", "Kopfhöhrer", "Fehrnseher",
+      "Elektrogerät", "Gerät", "Geräte", "Mikrowellen", "Kühlschrank", "Gefrierschrank", "Waschmaschine", "Trockner", "Kaffeemaschine", "Foehn", "TV", "Lampe", "Leuchte", "Bohrmaschine"
+    ]
+  },
+  {
+    id: "dekoration", title: "Dekoration", icon: "decor", image: "images/Deko.jpg",
+    status: "accepted", summary: "Dekoartikel",
+    search: [
+      "Dekoration", "Deko", "Wohnaccessoires", "Wohnschmuck", "Vasen", "Kerzen", "Teelichthalter", "Kerzenständer", "Windlichter", "Laternen", "Bilderrahmen", "Wandbilder", "Gemälde", "Kunstdrucke", "Poster", "Spiegel", "Skulpturen", "Figuren", "Schalen", "Tischdeko", "Tischdekoration", "Kunstblumen", "Trockenblumen", "Pflanzenübertöpfe", "Übertöpfe", "Lichterketten", "Weihnachtsdeko", "Osterdeko", "Wanddekoration", "Türkränze", "Kränze", "Dekokissen", "Zierkissen",
+      "Dekorazion", "Dekko", "Decco", "Wase", "Vaase", "Bilderramen",
+      "Dekoartikel", "Dekogegenstand", "Vase", "Kerze", "Kerzenhalter", "Bilderrahmen", "Wandbild", "Bild", "Figur", "Dekofigur", "Laterne", "Wohndeko"
+    ]
+  },
+  {
+    id: "medien", title: "Medien", icon: "book", image: "images/Medien.jpg",
+    status: "unknown", summary: "CDs, DVDs und Schallplatten",
+    search: ["Medien", "Musik", "Film", "Filme", "CD", "CDs", "DVD", "DVDs", "Schallplatte", "Schallplatten", "Vinyl", "LP", "LPs"]
+  }
 ];
 
 const locations = [
-  { id: "kalk", name: "fairstore Kalk", address: "Kalker Hauptstraße 177", postcode: "51103 Köln", phone: "0221 168566-87", tel: "+4922116856687", image: "images/fairestore.jpeg", imageAlt: "Foto einer fairstore-Filiale", store: true, latitude: 50.9382088, longitude: 7.0039469 },
-  { id: "muelheim", name: "fairstore Mülheim", address: "Buchheimer Straße 46", postcode: "51063 Köln", phone: "0221 1683094-0", tel: "+4922116830940", image: "images/fairestore.jpeg", imageAlt: "Foto einer fairstore-Filiale", store: true, latitude: 50.9628479, longitude: 7.0024665 },
-  { id: "suedstadt", name: "fairstore Südstadt", address: "Severinstraße 57", postcode: "50678 Köln", phone: "0221 16822938", tel: "+4922116822938", image: "images/standort-suedstadt.jpeg", imageAlt: "Foto: fairstore Südstadt", store: true, latitude: 50.9241392, longitude: 6.958552 },
-  { id: "eigelstein", name: "fairstore Eigelstein", address: "Eigelstein 117", postcode: "50668 Köln", phone: "0221 56088503", tel: "+4922156088503", image: "images/standort-eigelstein.jpeg", imageAlt: "Foto: fairstore Eigelstein", store: true, latitude: 50.9486331, longitude: 6.9566589 },
-  { id: "porz", name: "fairstore Porz", address: "Hermannstr. 1–3", postcode: "51143 Köln", phone: "02203 1868410", tel: "+4922031868410", image: "images/standort-porz.jpeg", imageAlt: "Foto: fairstore Porz", store: true, latitude: 50.8842583, longitude: 7.0580089 },
-  { id: "spendenlager", name: "Spendenlager Poll", address: "Poller Kirchweg 6", postcode: "Köln", phone: "0221 16889997", tel: "+4922116889997", image: "images/Spendenannahme.jpeg", imageAlt: "Hinweis zur Spendenannahme", store: false }
+  { id: "kalk", name: "fairstore Kalk", address: "Kalker Hauptstraße 177", postcode: "51103 Köln", phone: "0221 168566-87", tel: "+4922116856687", image: "images/standort-kalk.jpg", imageAlt: "Foto: fairstore Kalk", store: true },
+  { id: "muelheim", name: "fairstore Mülheim", address: "Buchheimer Straße 46", postcode: "51063 Köln", phone: "0221 1683094-0", tel: "+4922116830940", image: "images/standort-mülheim.jpg", imageAlt: "Foto: fairstore Mülheim", store: true },
+  { id: "suedstadt", name: "fairstore Südstadt", address: "Severinstraße 57", postcode: "50678 Köln", phone: "0221 16822938", tel: "+4922116822938", image: "images/standort-suedstadt.jpg", imageAlt: "Foto: fairstore Südstadt", store: true },
+  { id: "eigelstein", name: "fairstore Eigelstein", address: "Eigelstein 117", postcode: "50668 Köln", phone: "0221 56088503", tel: "+4922156088503", image: "images/standort-eigelstein.jpg", imageAlt: "Foto: fairstore Eigelstein", store: true },
+  { id: "porz", name: "fairstore Porz", address: "Hermannstr. 1–3", postcode: "51143 Köln", phone: "02203 1868410", tel: "+4922031868410", image: "images/standort-porz.jpg", imageAlt: "Foto: fairstore Porz", store: true },
+  { id: "spendenlager", name: "Spendenlager Poll", address: "Poller Kirchweg 6", postcode: "Köln", phone: "0221 16889997", tel: "+4922116889997", image: "images/standort-spendenlager-poll.jpg", imageAlt: "Foto: Spendenlager Poll", store: false }
 ];
 
 const faqs = [
@@ -77,7 +157,8 @@ function donationCategoryInformation(id) {
     spielzeug: { accepted: ["Spielzeug"], acceptedNote: "", no: "Für Spielzeug sind keine besonderen Ausschlüsse genannt." },
     moebel: { accepted: [], acceptedNote: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.", no: "Bitte Möbel nicht unangekündigt abgeben." },
     elektrogeraete: { accepted: [], acceptedNote: "Derzeit werden keine Elektrogeräte angenommen.", no: "Elektrogeräte werden nicht angenommen." },
-    dekoration: { accepted: ["Dekoartikel"], acceptedNote: "", no: "Weitere Ausschlüsse für Dekoartikel sind nicht bestätigt." }
+    dekoration: { accepted: ["Dekoartikel"], acceptedNote: "", no: "Weitere Ausschlüsse für Dekoartikel sind nicht bestätigt." },
+    medien: { accepted: [], acceptedNote: "Musik und Filme gibt es im Sortiment. Ob CDs, DVDs und Schallplatten aktuell als Spende angenommen werden, ist nicht bestätigt.", no: "Besondere Ausschlüsse für Medien sind nicht bestätigt." }
   };
   return information[id];
 }
@@ -142,45 +223,22 @@ function locationCard(location) {
 }
 
 function locationMap() {
-  const stores = locations.filter(location => location.store);
-  const width = 420;
-  const height = 440;
-  const padding = 48;
-  const averageLatitude = stores.reduce((sum, location) => sum + location.latitude, 0) / stores.length;
-  const longitudeFactor = Math.cos(averageLatitude * Math.PI / 180);
-  const points = stores.map(location => ({
-    ...location,
-    mapX: location.longitude * longitudeFactor,
-    mapY: location.latitude
-  }));
-  const minX = Math.min(...points.map(point => point.mapX));
-  const maxX = Math.max(...points.map(point => point.mapX));
-  const minY = Math.min(...points.map(point => point.mapY));
-  const maxY = Math.max(...points.map(point => point.mapY));
-  const scale = Math.min((width - padding * 2) / (maxX - minX), (height - padding * 2) / (maxY - minY));
-  const mapWidth = (maxX - minX) * scale;
-  const mapHeight = (maxY - minY) * scale;
-  const offsetX = (width - mapWidth) / 2;
-  const offsetY = (height - mapHeight) / 2;
-  const markers = points.map(point => {
-    const x = offsetX + (point.mapX - minX) * scale;
-    const y = offsetY + (maxY - point.mapY) * scale;
-    const labelOnLeft = x > width / 2;
-    const labelX = x + (labelOnLeft ? -12 : 12);
-    return `<g class="location-map-point">
-      <circle class="location-map-marker" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"></circle>
-      <text class="location-map-label" x="${labelX.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="${labelOnLeft ? "end" : "start"}">${point.name}</text>
-    </g>`;
-  }).join("");
-
   return `<figure class="location-map">
-    <svg class="location-map-graphic" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="location-map-title location-map-description">
-      <title id="location-map-title">Schematische Lagekarte der fünf fairstores in Köln</title>
-      <desc id="location-map-description">Die markierten Standorte sind Kalk, Mülheim, Südstadt, Eigelstein und Porz. Das Spendenlager ist nicht eingezeichnet.</desc>
-      ${markers}
-    </svg>
-    <figcaption class="location-map-caption">Schematische Übersicht zur Lage. Für die genaue Adresse nutze die Standortliste darunter. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a></figcaption>
+    <img class="location-map-image" src="images/fairstore-karte.png" alt="Übersichtskarte mit markierten Standorten in Köln">
+    <figcaption class="location-map-caption">Für genaue Adressen und Öffnungszeiten nutze die Standortliste darunter.</figcaption>
   </figure>`;
+}
+
+function pageHero(variant, eyebrow, title, description) {
+  return `<section class="hero ${variant}">
+    <p class="eyebrow">${eyebrow}</p>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <h1>${title}</h1>
+        <p class="lede">${description}</p>
+      </div>
+    </div>
+  </section>`;
 }
 
 function pageHome() {
@@ -237,19 +295,18 @@ function pageHome() {
   </section>
   <div class="grid grid-two home-feature-grid">
     <a class="card feature-card" href="#/spenden">
-      <div class="photo-placeholder" role="img" aria-label="Foto-Platzhalter"></div>
+      <img class="feature-photo" src="images/spenden-hero.png" alt="">
       <div class="feature-copy"><h2>Ich möchte etwas spenden</h2><p>Was kann ich abgeben? Bedingungen, Kategorien und Abgabeorte.</p></div>
       <span class="button">Spenden entdecken</span>
     </a>
     <a class="card feature-card" href="#/faircard">
-      <div class="photo-placeholder" role="img" aria-label="Foto-Platzhalter"></div>
+      <img class="feature-photo" src="images/faircard-hero.png" alt="">
       <div class="feature-copy"><h2>Ich möchte die faircard nutzen</h2><p>Bis zu 3 % Rabatt für alle; bis zu 30 % mit passendem Nachweis.</p></div>
       <span class="button">faircard entdecken</span>
     </a>
   </div>
-  <section class="section-block" aria-labelledby="home-about-heading">
-    <div class="section-heading"><h2 id="home-about-heading">Über fairstore</h2></div>
-    <div class="photo-placeholder about-photo-placeholder" role="img" aria-label="Foto-Platzhalter"></div>
+  <section class="section-block home-about" aria-labelledby="home-about-heading">
+    <div class="home-about-banner"><h2 id="home-about-heading">Über fairstore</h2></div>
     <div class="grid grid-three">
       <article class="card">
         <h3>Nachhaltig in Köln</h3>
@@ -273,9 +330,8 @@ function pageHome() {
 }
 
 function pageDonations() {
-  return `<a class="back-link" href="#/">← Zur Startseite</a>
-    <p class="eyebrow">Spenden</p>
-    <h1>Was kann ich spenden?</h1>
+  return `${pageHero("hero--donations", "Spenden", "Was kann ich spenden?", "Finde heraus, welche Spenden aktuell angenommen werden.")}
+    <a class="back-link" href="#/">← Zur Startseite</a>
     <form class="search-form" id="donation-search">
       <label class="sr-only" for="donation-query">Was möchtest du spenden?</label>
       <input id="donation-query" name="query" type="search" placeholder="Was möchtest du spenden?" autocomplete="off">
@@ -345,12 +401,11 @@ function pageDonationChecker() {
 }
 
 function pageFaircard() {
-  return `<a class="back-link" href="#/">← Zur Startseite</a>
-    <p class="eyebrow">faircard</p><h1>Die faircard – fair einkaufen für alle.</h1>
-    <p class="lede">Die faircard bietet Einkaufsvorteile in allen fünf fairstores.</p>
+  return `${pageHero("hero--faircard", "faircard", "Die faircard – fair einkaufen für alle.", "Die faircard bietet Einkaufsvorteile in allen fünf fairstores.")}
+    <a class="back-link" href="#/">← Zur Startseite</a>
     <div class="grid grid-two">
-      <section class="card"><h2>Bis zu 3 % Rabatt für alle Kund:innen</h2><p>Der Rabatt gilt auf das Sortiment.</p></section>
-      <section class="card"><h2>Bis zu 30 % Rabatt mit Nachweis</h2><p>Menschen mit nachweislich geringem Einkommen erhalten je nach Ware bis zu 30 % Rabatt.</p></section>
+      <section class="card"><img class="faircard-tile-image" src="images/faircard.png" alt="faircard"><h2>Bis zu 3 % Rabatt für alle Kund:innen</h2><p>Der Rabatt gilt auf das Sortiment.</p></section>
+      <section class="card"><img class="faircard-tile-image" src="images/faircard.png" alt="faircard"><h2>Bis zu 30 % Rabatt mit Nachweis</h2><p>Menschen mit nachweislich geringem Einkommen erhalten je nach Ware bis zu 30 % Rabatt.</p></section>
     </div>
     <div class="detail-columns">
       <section class="card"><h2>Wer kann sie bekommen?</h2><p>Alle Kund:innen können die faircard erhalten. Für den höheren Rabatt wird ein Nachweis über geringes Einkommen benötigt. Auch Student:innen können sie mit Student:innenausweis erhalten.</p></section>
@@ -411,9 +466,8 @@ function pageLocations(id) {
         : "<h2 class=\"section-block\">Spendenannahme</h2><p>Montag bis Freitag 08:30–16 Uhr</p>"}
       <p>Spendenannahme gemäß den vorliegenden Angaben: während der Öffnungszeiten in den fairstores oder im Spendenlager in Poll.</p></section>`;
   }
-  return `<a class="back-link" href="#/">← Zur Startseite</a>
-    <p class="eyebrow">Standorte</p><h1>Finde deinen fairstore</h1>
-    <p class="lede">Fünf fairstores in Köln sowie das Spendenlager in Poll.</p>
+  return `${pageHero("hero--locations", "Standorte", "Finde deinen fairstore", "Fünf fairstores in Köln sowie das Spendenlager in Poll.")}
+    <a class="back-link" href="#/">← Zur Startseite</a>
     <section class="section-block" aria-labelledby="location-map-heading">
       <h2 id="location-map-heading">Standorte auf der Karte</h2>
       ${locationMap()}
@@ -536,10 +590,66 @@ function render() {
   });
   navigation.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
+  window.scrollTo(0, 0);
+}
+
+function normalizeDonationSearch(value) {
+  return String(value || "")
+    .toLocaleLowerCase("de")
+    .replace(/ä/g, "a")
+    .replace(/ö/g, "o")
+    .replace(/ü/g, "u")
+    .replace(/ae/g, "a")
+    .replace(/oe/g, "o")
+    .replace(/ue/g, "u")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function donationSearchTermMatches(query, term) {
+  const normalizedQuery = normalizeDonationSearch(query);
+  const normalizedTerm = normalizeDonationSearch(term);
+  if (!normalizedQuery) return false;
+
+  const queryTokens = normalizedQuery.split(/\s+/);
+  const termTokens = normalizedTerm.split(/\s+/);
+  const compactQuery = normalizedQuery.replace(/\s/g, "");
+  const compactTerm = normalizedTerm.replace(/\s/g, "");
+
+  return compactTerm.startsWith(compactQuery) ||
+    compactQuery.startsWith(compactTerm) ||
+    queryTokens.some(queryToken => queryToken.length > 1 &&
+      termTokens.some(termToken => termToken.startsWith(queryToken)));
+}
+
+function exactDonationTerms(query, terms) {
+  const normalizedQuery = normalizeDonationSearch(query);
+  const compactQuery = normalizedQuery.replace(/\s/g, "");
+  return terms.filter(term =>
+    normalizeDonationSearch(term).replace(/\s/g, "") === compactQuery);
+}
+
+function pluralDonationTerms(query, terms) {
+  const compactQuery = normalizeDonationSearch(query).replace(/\s/g, "");
+  const pluralEndings = ["e", "en", "n", "er", "s"];
+  return terms.filter(term => {
+    const compactTerm = normalizeDonationSearch(term).replace(/\s/g, "");
+    return pluralEndings.some(ending =>
+      compactTerm === `${compactQuery}${ending}` ||
+      compactQuery === `${compactTerm}${ending}`);
+  });
+}
+
+function matchingDonationTerms(query, terms) {
+  const exactMatches = exactDonationTerms(query, terms);
+  return exactMatches.length
+    ? exactMatches
+    : terms.filter(term => donationSearchTermMatches(query, term));
 }
 
 function donationSearchDetails(category, query) {
-  if (query.includes("matrat")) {
+  if (donationSearchTermMatches(query, "Matratze")) {
     return {
       status: "rejected",
       label: donationStatusLabel("rejected"),
@@ -547,7 +657,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (query.includes("hygieneartikel")) {
+  if (donationSearchTermMatches(query, "Hygieneartikel")) {
     return {
       status: "unknown",
       label: "Noch nicht bestätigt",
@@ -571,7 +681,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (category.id === "hausrat" && (query.includes("glas") || query.includes("gläser"))) {
+  if (category.id === "hausrat" && matchingDonationTerms(query, category.rejectedSearchTerms).length) {
     return {
       status: "rejected",
       label: donationStatusLabel("rejected"),
@@ -579,7 +689,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (category.id === "kleidung" && query.includes("sommer")) {
+  if (category.id === "kleidung" && matchingDonationTerms(query, category.rejectedSearchTerms).length) {
     return {
       status: "rejected",
       label: donationStatusLabel("rejected"),
@@ -587,19 +697,27 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (category.id === "kleidung" && !query.includes("winter")) {
+  if (category.id === "kleidung" && !matchingDonationTerms(query, category.acceptedSearchTerms).length) {
     return {
       status: "unknown",
-      label: donationStatusLabel("partial"),
-      message: "Aktuell wird Winterkleidung angenommen. Ob andere Kleidung angenommen wird, ist nicht bestätigt.",
+      label: "Noch nicht bestätigt",
+      message: "Aktuell wird Winterkleidung angenommen. Für diese konkrete Kleidung ist die Annahme nicht bestätigt.",
       dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
     };
   }
-  if (category.id === "schuhe" && !query.includes("winter")) {
+  if (category.id === "schuhe" && !matchingDonationTerms(query, category.acceptedSearchTerms).length) {
     return {
       status: "unknown",
-      label: donationStatusLabel("partial"),
-      message: "Aktuell werden Winterschuhe angenommen. Ob andere Schuharten angenommen werden, ist nicht bestätigt.",
+      label: "Noch nicht bestätigt",
+      message: "Aktuell werden Winterschuhe angenommen. Für diese konkreten Schuhe ist die Annahme nicht bestätigt.",
+      dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
+    };
+  }
+  if (category.id === "hausrat" && !matchingDonationTerms(query, category.acceptedSearchTerms).length) {
+    return {
+      status: "unknown",
+      label: "Noch nicht bestätigt",
+      message: "Einige Hausratartikel werden angenommen. Für diesen konkreten Gegenstand ist die Annahme nicht bestätigt.",
       dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
     };
   }
@@ -609,6 +727,14 @@ function donationSearchDetails(category, query) {
       label: donationStatusLabel("inquiry"),
       message: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.",
       dropoff: '<a href="mailto:spendenlager@diakonie-michaelshoven.de">Möbelanfrage an das Spendenlager senden</a>.'
+    };
+  }
+  if (category.id === "medien") {
+    return {
+      status: "unknown",
+      label: donationStatusLabel("unknown"),
+      message: "Musik und Filme gibt es im Sortiment. Ob CDs, DVDs und Schallplatten aktuell als Spende angenommen werden, ist nicht bestätigt.",
+      dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Eine Annahme dieser Medien ist derzeit nicht bestätigt."
     };
   }
   return {
@@ -623,44 +749,47 @@ function showDonationResults(query) {
   const container = document.querySelector("#search-results");
   const input = document.querySelector("#donation-query");
   const categoryGrid = document.querySelector("#category-grid");
-  const categorySection = document.querySelector("#donation-categories");
   if (!container) return;
-  const normalized = String(query || "").trim().toLocaleLowerCase("de");
+  const normalized = String(query || "").trim();
   if (!normalized) {
     container.innerHTML = "";
     if (input) input.dataset.status = "";
     if (categoryGrid) categoryGrid.querySelectorAll(".category-card").forEach(card => {
       card.hidden = false;
     });
-    if (categorySection) categorySection.hidden = false;
     return;
   }
-  const normalizeTerm = value => value.toLocaleLowerCase("de")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss");
-  const searchTerms = normalizeTerm(normalized).split(/\s+/);
-  const matches = categories.filter(category => category.search.some(term => {
-    const normalizedTerm = normalizeTerm(term);
-    return searchTerms.some(searchTerm => normalizedTerm.startsWith(searchTerm));
-  }));
+  const exactMatches = categories.map(category => ({
+    category,
+    terms: exactDonationTerms(normalized, category.search)
+  })).filter(match => match.terms.length);
+  const matches = exactMatches.length
+    ? categories.map(category => ({
+      category,
+      terms: exactDonationTerms(normalized, category.search).length
+        ? exactDonationTerms(normalized, category.search)
+        : pluralDonationTerms(normalized, category.search)
+    })).filter(match => match.terms.length)
+    : categories.map(category => ({
+      category,
+      terms: matchingDonationTerms(normalized, category.search)
+    })).filter(match => match.terms.length);
   const results = matches.length ? matches : [null];
   if (categoryGrid) {
-    const matchedIds = new Set(matches.map(category => category.id));
+    const matchedIds = new Set(matches.map(match => match.category.id));
     const cards = [...categoryGrid.querySelectorAll(".category-card")];
     cards.forEach(card => {
-      card.hidden = matchedIds.has(card.dataset.categoryId);
+      card.hidden = matches.length > 0 && matchedIds.has(card.dataset.categoryId);
     });
-    if (categorySection) categorySection.hidden = matches.length > 0 && cards.every(card => card.hidden);
   }
   if (input) {
-    const firstResult = donationSearchDetails(results[0], normalized);
+    const firstResult = donationSearchDetails(results[0] && results[0].category, normalized);
     input.dataset.status = donationStatusType(firstResult.status);
   }
-  container.innerHTML = `<div class="search-results-list">${results.map(category => {
+  container.innerHTML = `<div class="search-results-list">${results.map(match => {
+    const category = match && match.category;
     const info = donationSearchDetails(category, normalized);
-    const title = category ? category.title : normalized.includes("matrat") ? "Matratzen" : normalized.includes("hygieneartikel") ? "Hygieneartikel" : "Keine passende Kategorie gefunden";
+    const title = category ? category.title : "Keine passende Kategorie gefunden";
     const detailInfo = category ? donationCategoryInformation(category.id) : null;
     return `<div class="donation-result-group">
       ${donationSummaryCard(category, info, title, "h2", Boolean(category))}
@@ -764,4 +893,5 @@ window.addEventListener("hashchange", () => {
   render();
   document.querySelector("#app").focus({ preventScroll: true });
 });
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 render();

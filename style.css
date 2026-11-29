@@ -279,6 +279,15 @@ p:last-child {
   text-align: left;
 }
 
+.faircard-tile-image {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 24vw, 210px);
+  margin-bottom: 16px;
+  object-fit: cover;
+  object-position: center;
+}
+
 .card-muted {
   background: var(--surface);
   box-shadow: none;
@@ -311,25 +320,49 @@ p:last-child {
   color: currentColor;
 }
 
-.photo-placeholder {
+.feature-photo {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #999;
+  object-fit: cover;
 }
 
-.about-photo-placeholder {
+.home-about-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(170px, 22vw, 260px);
+  align-items: flex-start;
+  margin-inline: calc(0px - var(--content-gutter));
   margin-bottom: 16px;
-  overflow: hidden;
-  border-radius: 18px;
+  padding: var(--content-gutter);
+}
+
+.home-about-banner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  background: #999;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.home-about-banner h2 {
+  margin-bottom: 0;
+  color: #fff;
 }
 
 .feature-card h2 {
   font-size: 1.16rem;
+  overflow-wrap: anywhere;
 }
 
 .feature-copy {
   width: 100%;
+  min-width: 0;
   padding: 18px 22px 0;
+  overflow-wrap: anywhere;
 }
 
 .feature-copy p {
@@ -560,7 +593,8 @@ p:last-child {
 }
 
 .category-card--partial,
-.category-card--inquiry {
+.category-card--inquiry,
+.category-card--unknown {
   background: #e8f3fc;
   color: #17456b;
 }
@@ -584,6 +618,7 @@ p:last-child {
 
 .category-card-content {
   display: flex;
+  width: 100%;
   min-width: 0;
   flex: 1 1 auto;
   flex-direction: column;
@@ -591,6 +626,10 @@ p:last-child {
   padding: 12px 10px;
   text-align: left;
   background: inherit;
+}
+
+.category-card-content > * {
+  max-width: 100%;
 }
 
 .category-card h3 {
@@ -608,6 +647,7 @@ p:last-child {
 
 .donation-status {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   margin-top: auto;
@@ -617,6 +657,8 @@ p:last-child {
   font-size: 0.84rem;
   font-weight: 650;
   line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .category-grid {
@@ -743,35 +785,16 @@ p:last-child {
   background: var(--surface);
 }
 
-.location-map-graphic {
+.location-map-image {
   display: block;
   width: 100%;
-  max-width: 420px;
   height: auto;
-  margin: 0 auto;
-}
-
-.location-map-marker {
-  fill: var(--text);
-  stroke: var(--page);
-  stroke-width: 3px;
-}
-
-.location-map-label {
-  fill: var(--text);
-  font: 600 24px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .location-map-caption {
   padding: 0 14px 12px;
   color: var(--muted);
   text-align: center;
-}
-
-.location-map-caption a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 10px 0;
 }
 
 .faq-list {
@@ -1034,9 +1057,21 @@ h3 {
   border-radius: inherit;
   background:
     linear-gradient(115deg, rgb(9 26 44 / 86%), rgb(9 26 44 / 70%)),
-    url("images/fairestore.jpeg") center 42% / cover no-repeat;
+    var(--hero-background, url("images/fairestore.jpg")) center 42% / cover no-repeat;
   content: "";
   transform: translateX(-50%);
+}
+
+.hero--donations {
+  --hero-background: url("images/spenden-hero.png");
+}
+
+.hero--faircard {
+  --hero-background: url("images/faircard-hero.png");
+}
+
+.hero--locations {
+  --hero-background: url("images/fairestore.jpg");
 }
 
 .hero .eyebrow {
@@ -1204,8 +1239,11 @@ button:hover,
 
 .feature-card .button {
   align-self: flex-start;
+  max-width: calc(100% - 44px);
   margin: 18px 22px 22px;
   text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .quick-link {
@@ -1241,10 +1279,6 @@ button:hover,
 
 .search-form input {
   border-radius: 999px;
-}
-
-.location-map-marker {
-  fill: var(--fair-red);
 }
 
 .site-footer {
@@ -1320,6 +1354,9 @@ button:hover,
 
   .feature-card .button {
     margin: 18px;
+    max-width: calc(100% - 36px);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .site-footer {
