@@ -249,6 +249,14 @@ p:last-child {
   font-size: clamp(1.05rem, 2.4vw, 1.28rem);
 }
 
+.pdf-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(640px, 85vh, 1100px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
 .hero-actions,
 .action-row {
   display: flex;
@@ -283,9 +291,43 @@ p:last-child {
   display: block;
   width: 100%;
   height: clamp(160px, 24vw, 210px);
-  margin-bottom: 16px;
   object-fit: cover;
   object-position: center;
+}
+
+.faircard-tile {
+  overflow: hidden;
+  padding: 0;
+}
+
+.faircard-tile-content {
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.faircard-application {
+  position: relative;
+  isolation: isolate;
+  margin-inline: calc(0px - var(--content-gutter));
+  padding: 32px var(--content-gutter);
+  color: #fff;
+}
+
+.faircard-application::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  background: var(--fair-blue);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.faircard-application h2 {
+  color: #fff;
+}
+
+.location-grid {
+  gap: 24px;
 }
 
 .card-muted {
@@ -343,7 +385,9 @@ p:last-child {
   z-index: -1;
   inset: 0 auto 0 50%;
   width: 100vw;
-  background: #999;
+  background:
+    linear-gradient(115deg, rgb(9 26 44 / 72%), rgb(9 26 44 / 48%)),
+    url("images/standort-kalk.jpg") center 42% / cover no-repeat;
   content: "";
   transform: translateX(-50%);
 }
@@ -845,10 +889,12 @@ p:last-child {
 }
 
 .back-link {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   min-height: 44px;
   align-items: center;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
 }
 
 .muted {
@@ -986,9 +1032,21 @@ main,
 }
 
 .site-header {
+  position: relative;
+  isolation: isolate;
   min-height: 84px;
   background-color: #fff;
   border-bottom-color: #e8e7e5;
+}
+
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  background: #fff;
+  content: "";
+  transform: translateX(-50%);
 }
 
 .brand {
@@ -1063,11 +1121,11 @@ h3 {
 }
 
 .hero--donations {
-  --hero-background: url("images/spenden-hero.png");
+  --hero-background: url("images/Spenden-hero.jpg");
 }
 
 .hero--faircard {
-  --hero-background: url("images/faircard-hero.png");
+  --hero-background: url("images/faircard-hero.jpg");
 }
 
 .hero--locations {
@@ -1257,6 +1315,31 @@ button:hover,
 
 .section-block {
   margin-top: clamp(30px, 5vw, 52px);
+}
+
+.back-link + * {
+  margin-top: 0;
+}
+
+.home-faq {
+  position: relative;
+  isolation: isolate;
+  margin-block: clamp(30px, 5vw, 52px);
+  padding: 40px 0;
+}
+
+.home-faq::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  background: var(--fair-blue);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.home-faq h2 {
+  color: #fff;
 }
 
 .section-heading {

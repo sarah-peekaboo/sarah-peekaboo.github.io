@@ -295,12 +295,12 @@ function pageHome() {
   </section>
   <div class="grid grid-two home-feature-grid">
     <a class="card feature-card" href="#/spenden">
-      <img class="feature-photo" src="images/spenden-hero.png" alt="">
+      <img class="feature-photo" src="images/Spenden-hero.jpg" alt="">
       <div class="feature-copy"><h2>Ich möchte etwas spenden</h2><p>Was kann ich abgeben? Bedingungen, Kategorien und Abgabeorte.</p></div>
       <span class="button">Spenden entdecken</span>
     </a>
     <a class="card feature-card" href="#/faircard">
-      <img class="feature-photo" src="images/faircard-hero.png" alt="">
+      <img class="feature-photo" src="images/faircard-hero.jpg" alt="">
       <div class="feature-copy"><h2>Ich möchte die faircard nutzen</h2><p>Bis zu 3 % Rabatt für alle; bis zu 30 % mit passendem Nachweis.</p></div>
       <span class="button">faircard entdecken</span>
     </a>
@@ -322,8 +322,8 @@ function pageHome() {
       </article>
     </div>
   </section>
-  <section class="section-block">
-    <div class="section-heading"><h2>Häufige Fragen</h2></div>
+  <section class="section-block home-faq" aria-labelledby="home-faq-heading">
+    <div class="section-heading"><h2 id="home-faq-heading">Häufige Fragen</h2></div>
     <div class="faq-list">${faqs.map((item, index) => `<details${index === 0 ? " open" : ""}><summary>${item.question}</summary><div class="faq-answer">${item.answer}</div></details>`).join("")}</div>
   </section>
   `;
@@ -404,13 +404,23 @@ function pageFaircard() {
   return `${pageHero("hero--faircard", "faircard", "Die faircard – fair einkaufen für alle.", "Die faircard bietet Einkaufsvorteile in allen fünf fairstores.")}
     <a class="back-link" href="#/">← Zur Startseite</a>
     <div class="grid grid-two">
-      <section class="card"><img class="faircard-tile-image" src="images/faircard.png" alt="faircard"><h2>Bis zu 3 % Rabatt für alle Kund:innen</h2><p>Der Rabatt gilt auf das Sortiment.</p></section>
-      <section class="card"><img class="faircard-tile-image" src="images/faircard.png" alt="faircard"><h2>Bis zu 30 % Rabatt mit Nachweis</h2><p>Menschen mit nachweislich geringem Einkommen erhalten je nach Ware bis zu 30 % Rabatt.</p></section>
+      <section class="card faircard-tile"><img class="faircard-tile-image" src="images/faircard-kachel.png" alt="faircard-Karte"><div class="faircard-tile-content"><h2>Bis zu 3 % Rabatt für alle Kund:innen</h2></div></section>
+      <section class="card faircard-tile"><img class="faircard-tile-image" src="images/faircard-kachel.png" alt="faircard-Karte"><div class="faircard-tile-content"><h2>Bis zu 30 % Rabatt mit Nachweis</h2></div></section>
     </div>
     <div class="detail-columns">
       <section class="card"><h2>Wer kann sie bekommen?</h2><p>Alle Kund:innen können die faircard erhalten. Für den höheren Rabatt wird ein Nachweis über geringes Einkommen benötigt. Auch Student:innen können sie mit Student:innenausweis erhalten.</p></section>
       <section class="card"><h2>Nachweise</h2><ul class="fact-list"><li>Köln-Pass</li><li>Bewilligungsbescheid (ALG I, ALG II, Sozialgeld)</li><li>BAföG-/BAB-Bescheid</li><li>Wohngeldbescheid</li><li>Bescheid über Kindergeldzuschlag</li><li>Einkommensnachweis (Gehalt, Rente, Ausbildung)</li><li>Student:innenausweis</li></ul></section>
     </div>
+    <section class="faircard-application section-block" aria-labelledby="faircard-application-heading">
+      <h2 id="faircard-application-heading">faircard beantragen</h2>
+      <p>Ablauf der Beantragung</p>
+      <ol class="fact-list">
+        <li>Nachweis vorbereiten; für den höheren Rabatt ist ein aktuell gültiger Nachweis erforderlich.</li>
+        <li>faircard an der Kasse erfragen oder den Antrag ausfüllen.</li>
+        <li>Antrag und Kopie des Nachweises per E-Mail oder Post einreichen.</li>
+        <li>Die faircard wird laut den vorliegenden Angaben zeitnah zugeschickt.</li>
+      </ol>
+    </section>
     <div class="action-row section-block"><a class="button" href="#/faircard/beantragen">faircard beantragen</a></div>`;
 }
 
@@ -439,19 +449,21 @@ function pageFaircardCheck() {
 function pageFaircardApply() {
   return `<a class="back-link" href="#/faircard">← Zurück zur faircard</a>
     <p class="eyebrow">faircard</p><h1>faircard beantragen</h1>
-    <p class="lede">Ablauf der Beantragung</p>
-    <ol class="fact-list">
-      <li>Nachweis vorbereiten; für den höheren Rabatt ist ein aktuell gültiger Nachweis erforderlich.</li>
-      <li>faircard an der Kasse erfragen oder den Antrag ausfüllen.</li>
-      <li>Antrag und Kopie des Nachweises per E-Mail oder Post einreichen.</li>
-      <li>Die faircard wird laut den vorliegenden Angaben zeitnah zugeschickt.</li>
-    </ol>
-    <div class="section-block"><a class="button" href="https://www.diakonie-michaelshoven.de/fileadmin/default/downloads/angebote/weitere-angebote/antrag-faircard-fairstore.pdf" target="_blank" rel="noopener noreferrer">Offiziellen Antrag herunterladen</a><p class="status-note">Der offizielle Antrag liegt als PDF auf der Diakonie-Seite vor. Telefon: <a href="tel:+4922116814685">0221 16814685</a>.</p></div>
+    <div class="section-block"><a class="button" href="#/faircard/antrag">Offiziellen Antrag herunterladen</a></div>
     <div class="grid grid-three section-block">
       <section class="card"><h2>Im fairstore</h2><p>An der Kasse nach der faircard fragen.</p></section>
       <section class="card"><h2>Per E-Mail</h2><p>fairstore@michaelshoven.de</p><a href="mailto:fairstore@michaelshoven.de">E-Mail öffnen</a></section>
       <section class="card"><h2>Per Post</h2><address>Diakonie Michaelshoven Soziale Hilfen gGmbH<br>Verwaltung fairstore<br>Poller Kirchweg 61<br>51105 Köln</address></section>
     </div>`;
+}
+
+function pageFaircardForm() {
+  const pdfPath = "daten/antrag-faircard-fairstore.pdf";
+  return `<a class="back-link" href="#/faircard/beantragen">← Zurück zur Antragstellung</a>
+    <p class="eyebrow">faircard</p><h1>Offizieller faircard-Antrag</h1>
+    <p class="lede">Fülle den Antrag im PDF-Viewer aus. Speichere anschließend die ausgefüllte PDF-Datei über die Download- oder Speichern-Funktion des Viewers lokal auf deinem Gerät.</p>
+    <p class="section-block"><a class="button" href="${pdfPath}" target="_blank" rel="noopener noreferrer">PDF separat öffnen</a></p>
+    <iframe class="pdf-viewer" src="${pdfPath}" title="Offizieller faircard-Antrag als PDF"></iframe>`;
 }
 
 function pageLocations(id) {
@@ -473,7 +485,7 @@ function pageLocations(id) {
       ${locationMap()}
       <p class="muted">Die Karte zeigt nur die fünf fairstores, nicht das Spendenlager in Poll.</p>
     </section>
-    <div class="grid grid-three section-block">${locations.map(locationCard).join("")}</div>`;
+    <div class="grid grid-three location-grid section-block">${locations.map(locationCard).join("")}</div>`;
 }
 
 function pageFaq() {
@@ -575,6 +587,7 @@ function render() {
   else if (section === "faircard" && !sub) html = pageFaircard();
   else if (section === "faircard" && sub === "pruefen") html = pageFaircardCheck();
   else if (section === "faircard" && sub === "beantragen") html = pageFaircardApply();
+  else if (section === "faircard" && sub === "antrag") html = pageFaircardForm();
   else if (section === "standorte") html = pageLocations(sub);
   else if (section === "faq") html = pageFaq();
   else if (section === "impressum" || section === "datenschutz") html = pageLegal(section);
