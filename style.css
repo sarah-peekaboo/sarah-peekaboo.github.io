@@ -1,3 +1,27 @@
+@font-face {
+  font-family: "Raleway";
+  src: url("fonts/Raleway-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("fonts/Raleway-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --page: #fff;
@@ -10,7 +34,8 @@
   --fair-red: #cb102e;
   --fair-blue: #0b3d91;
   --content-gutter: clamp(24px, 4vw, 48px);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Raleway", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Sans", Tahoma, Arial, sans-serif;
+  font-weight: 500;
   color: var(--text);
   background: var(--page);
   font-synthesis: none;
@@ -68,7 +93,7 @@ button,
   border-radius: 999px;
   background: var(--text);
   color: var(--page);
-  font-weight: 650;
+  font-weight: 500;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -141,13 +166,13 @@ button:disabled {
 .brand {
   flex: 0 0 auto;
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.07em;
   text-decoration: none;
 }
 
 .brand span {
-  font-weight: 450;
+  font-weight: 500;
 }
 
 .primary-navigation {
@@ -173,6 +198,86 @@ button:disabled {
   color: var(--text);
 }
 
+.language-picker {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.language-picker > summary {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--fair-blue);
+  cursor: pointer;
+  list-style: none;
+}
+
+.language-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-picker > summary svg {
+  width: 22px;
+  height: 22px;
+}
+
+.language-picker > summary:focus-visible,
+.language-option:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.language-options {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  display: grid;
+  width: max-content;
+  min-width: 220px;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(23 47 73 / 12%);
+}
+
+.language-option {
+  min-height: 44px;
+  justify-content: flex-start;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: start;
+}
+
+.language-option:hover,
+.language-option[aria-pressed="true"] {
+  border-color: transparent;
+  background: #eef2f6;
+  color: var(--fair-blue);
+}
+
+.language-fallback-note,
+.language-status {
+  margin: 4px 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.language-status:not([hidden]) {
+  color: var(--fair-red);
+}
+
 .menu-toggle {
   display: none;
 }
@@ -191,6 +296,19 @@ main {
 h1,
 h2,
 h3,
+h4,
+h5,
+h6 {
+  font-family: "Poppins", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Sans", Tahoma, Arial, sans-serif;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
 p,
 ul,
 ol,
@@ -237,7 +355,7 @@ p:last-child {
   margin-bottom: 14px;
   color: var(--muted);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -525,6 +643,8 @@ p:last-child {
 }
 
 .donation-summary-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   padding: 0;
   overflow: hidden;
 }
@@ -532,24 +652,30 @@ p:last-child {
 .donation-summary-photo {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  min-height: 260px;
   object-fit: cover;
 }
 
 .donation-summary-content {
-  padding: 16px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
 }
 
 .search-result-heading {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .search-result-heading h2 {
- margin: 0;
-  font-size: 1.15rem;
+  margin: 0;
+  color: var(--fair-blue);
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
 }
 
 .search-result-heading h1 {
@@ -560,6 +686,7 @@ p:last-child {
 
 .search-result-status {
   display: inline-flex;
+  max-width: 100%;
   min-height: 30px;
   align-items: center;
   padding: 4px 10px;
@@ -568,7 +695,10 @@ p:last-child {
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;
-  font-weight: 650;
+  font-family: "Raleway", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Sans", Tahoma, Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .donation-status--accepted,
@@ -599,9 +729,15 @@ p:last-child {
 }
 
 .search-result-dropoff {
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--surface);
+  min-width: 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: #e8f3fc;
+}
+
+.search-result-dropoff a,
+.search-result-more {
+  overflow-wrap: anywhere;
 }
 
 .search-result-dropoff h3 {
@@ -699,7 +835,8 @@ p:last-child {
   border: 0;
   background: transparent;
   font-size: 0.84rem;
-  font-weight: 650;
+  font-family: "Raleway", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Sans", Tahoma, Arial, sans-serif;
+  font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -739,6 +876,24 @@ p:last-child {
   margin-top: 24px;
 }
 
+.donation-result-group {
+  display: grid;
+  gap: 0;
+}
+
+.donation-result-group .donation-information-grid {
+  margin-top: 16px;
+}
+
+.donation-information-grid .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.donation-information-grid a {
+  overflow-wrap: anywhere;
+}
+
 .donation-summary-content > .search-result-heading {
   margin-bottom: 12px;
 }
@@ -763,7 +918,7 @@ p:last-child {
 }
 
 .field label {
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .result {
@@ -854,10 +1009,48 @@ p:last-child {
 }
 
 .faq-list summary {
-  min-height: 54px;
-  padding: 15px 28px 15px 0;
-  font-weight: 650;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  line-height: 1.4;
+  list-style: none;
   cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::marker {
+  content: "";
+}
+
+.faq-list summary::after {
+  width: 0;
+  height: 0;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  border-right: 6px solid transparent;
+  border-top: 7px solid currentColor;
+  border-left: 6px solid transparent;
+  content: "";
+}
+
+.faq-list details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.faq-list summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.faq-list details summary {
+  font-weight: 700;
 }
 
 .faq-answer {
@@ -929,6 +1122,10 @@ p:last-child {
     flex-direction: column;
     align-items: stretch;
     padding: 4px 0;
+  }
+
+  .language-picker {
+    margin-left: auto;
   }
 
   .primary-navigation.is-open {
@@ -1005,6 +1202,18 @@ p:last-child {
   }
 }
 
+@media (max-width: 640px) {
+  .donation-summary-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .donation-summary-photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
 @media (max-width: 400px) {
   .detail-columns {
     grid-template-columns: 1fr;
@@ -1033,10 +1242,11 @@ main,
 
 .site-header {
   position: relative;
+  z-index: 20;
   isolation: isolate;
   min-height: 84px;
   background-color: #fff;
-  border-bottom-color: #e8e7e5;
+  border-bottom: 0;
 }
 
 .site-header::before {
@@ -1046,6 +1256,19 @@ main,
   width: 100vw;
   background: #fff;
   content: "";
+  transform: translateX(-50%);
+}
+
+.site-header::after {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  background: #e8e7e5;
+  content: "";
+  pointer-events: none;
   transform: translateX(-50%);
 }
 
@@ -1067,13 +1290,43 @@ main,
 
 .primary-navigation a {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .primary-navigation a:hover,
 .primary-navigation a[aria-current="page"] {
   background: #eef2f6;
   color: var(--fair-blue);
+}
+
+@media (min-width: 761px) {
+  .site-header {
+    display: flex;
+  }
+
+  .primary-navigation {
+    margin-left: auto;
+    transform: translateY(clamp(12px, 1.8vw, 22px));
+  }
+
+  .language-picker {
+    margin-left: 0;
+    transform: translateY(clamp(12px, 1.8vw, 22px));
+  }
+}
+
+@media (min-width: 761px) and (max-width: 919px) {
+  .brand {
+    width: clamp(130px, 19vw, 165px);
+  }
+
+  .primary-navigation {
+    gap: 0;
+  }
+
+  .primary-navigation a {
+    padding-inline: 8px;
+  }
 }
 
 main {
@@ -1132,9 +1385,19 @@ h3 {
   --hero-background: url("images/fairestore.jpg");
 }
 
+.hero--about {
+  --hero-background: url("images/fairestore.jpg");
+}
+
 .hero .eyebrow {
   margin-bottom: 12px;
   color: #fff;
+}
+
+.faircard-application-button {
+  min-height: 60px;
+  margin-top: 20px;
+  padding-block: 16px;
 }
 
 .hero-layout {
@@ -1172,7 +1435,7 @@ h3 {
 }
 
 .home-sortiment {
-  margin: 0 0 18px;
+  margin: 0 0 40px;
   padding-inline: 0;
 }
 
@@ -1187,7 +1450,7 @@ h3 {
 .home-hours {
   position: relative;
   isolation: isolate;
-  margin: clamp(24px, 4vw, 48px) 0;
+  margin: 40px 0 clamp(24px, 4vw, 48px);
   padding: 64px 0;
 }
 
@@ -1222,7 +1485,7 @@ h3 {
 .home-store-districts summary {
   min-height: 48px;
   padding: 12px 0;
-  font-weight: 650;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -1421,6 +1684,11 @@ button:hover,
 
   .home-sortiment {
     padding-inline: 0;
+    margin-bottom: 40px;
+  }
+
+  .home-hours {
+    margin-top: 40px;
   }
 
   .hero-actions .button {
@@ -1478,7 +1746,7 @@ button:hover,
     border-radius: 10px;
     color: var(--muted);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.1;
     text-decoration: none;
   }

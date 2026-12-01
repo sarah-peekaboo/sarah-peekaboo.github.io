@@ -1,0 +1,12 @@
+{
+  "strings": {},
+  "search": {},
+  "status": {
+    "currentlyAccepted": "Aktuell angenommen:",
+    "languageLoadError": "Die Übersetzung konnte nicht geladen werden. Die deutsche Version wird angezeigt.",
+    "storageReadError": "Die gespeicherte Sprache konnte nicht gelesen werden. Deutsch wird verwendet.",
+    "storageWriteError": "Die Sprache wurde geändert, konnte aber nicht gespeichert werden."
+  },
+  "reviewLabel": "Bitte diese Übersetzung manuell prüfen.",
+  "review": []
+}

@@ -1,6 +1,14 @@
 const app = document.querySelector("#app-root");
 const navigation = document.querySelector("#primary-navigation");
 const menuToggle = document.querySelector(".menu-toggle");
+const languagePicker = document.querySelector("#language-picker");
+const languageStatus = document.querySelector("#language-status");
+const supportedLanguages = new Set(["de", "en", "tr", "ar", "uk", "fr", "de-easy"]);
+const sourceTextNodes = new WeakMap();
+const sourceAttributes = new WeakMap();
+const translatableAttributes = ["alt", "aria-label", "content", "placeholder", "title"];
+let currentLanguage = "de";
+let languageTranslations = { strings: {}, search: {}, review: [] };
 
 const icons = {
   clothes: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 4 4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3Z"/><path d="M9 5c0 2 1.2 3 3 3s3-1 3-3"/></svg>',
@@ -103,7 +111,7 @@ const categories = [
   },
   {
     id: "medien", title: "Medien", icon: "book", image: "images/Medien.jpg",
-    status: "unknown", summary: "CDs, DVDs und Schallplatten",
+    status: "accepted", summary: "CDs, DVDs und Schallplatten",
     search: ["Medien", "Musik", "Film", "Filme", "CD", "CDs", "DVD", "DVDs", "Schallplatte", "Schallplatten", "Vinyl", "LP", "LPs"]
   }
 ];
@@ -134,6 +142,123 @@ function routeTo(path) {
   window.location.hash = `#${path}`;
 }
 
+async function loadTranslations(language) {
+  const response = await fetch(`translations/${language}.json`);
+  if (!response.ok) {
+    throw new Error(`Could not load translations/${language}.json (${response.status})`);
+  }
+  const translations = await response.json();
+  if (!translations || typeof translations.strings !== "object") {
+    throw new Error(`Invalid translation file: translations/${language}.json`);
+  }
+  return translations;
+}
+
+function updateLanguageMetadata() {
+  document.documentElement.lang = currentLanguage === "de-easy" ? "de" : currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  languagePicker.querySelectorAll("[data-language]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
+  });
+}
+
+function preserveWhitespace(source, translated) {
+  const leading = source.match(/^\s*/)[0];
+  const trailing = source.match(/\s*$/)[0];
+  return `${leading}${translated}${trailing}`;
+}
+
+function translateTree(root) {
+  const reviewedStrings = new Set(languageTranslations.review || []);
+  const fallbackElements = new Set();
+  root.querySelectorAll("[data-translation-fallback]").forEach(element => {
+    delete element.dataset.translationFallback;
+  });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement.closest("script, style")) continue;
+    if (!sourceTextNodes.has(node)) sourceTextNodes.set(node, node.nodeValue);
+    const source = sourceTextNodes.get(node);
+    const key = source.trim();
+    if (!key || !/[\p{L}\p{N}]/u.test(key)) continue;
+    const hasTranslation = Object.prototype.hasOwnProperty.call(languageTranslations.strings, key);
+    const translated = hasTranslation ? languageTranslations.strings[key] : key;
+    node.nodeValue = preserveWhitespace(source, translated);
+    if (currentLanguage !== "de" && !hasTranslation) fallbackElements.add(node.parentElement);
+    if (reviewedStrings.has(key)) {
+      node.parentElement.dataset.translationReview = "manual";
+    } else {
+      delete node.parentElement.dataset.translationReview;
+    }
+  }
+
+  root.querySelectorAll("*").forEach(element => {
+    if (!sourceAttributes.has(element)) sourceAttributes.set(element, {});
+    const originals = sourceAttributes.get(element);
+    translatableAttributes.forEach(attribute => {
+      if (!element.hasAttribute(attribute) && !(attribute in originals)) return;
+      if (!(attribute in originals)) originals[attribute] = element.getAttribute(attribute);
+      const source = originals[attribute];
+      if (source === null) return;
+      const hasTranslation = Object.prototype.hasOwnProperty.call(languageTranslations.strings, source);
+      element.setAttribute(attribute, hasTranslation ? languageTranslations.strings[source] : source);
+      if (currentLanguage !== "de" && !hasTranslation) fallbackElements.add(element);
+    });
+  });
+  fallbackElements.forEach(element => { element.dataset.translationFallback = "de"; });
+}
+
+function updateLanguageStatus(message = "") {
+  languageStatus.textContent = message;
+  languageStatus.hidden = !message;
+}
+
+function languageMessage(key) {
+  return languageTranslations.status && languageTranslations.status[key] || key;
+}
+
+async function initializeLanguage() {
+  let savedLanguage = "de";
+  let storageReadFailed = false;
+  try {
+    const storedLanguage = localStorage.getItem("fairstore-language");
+    if (supportedLanguages.has(storedLanguage)) savedLanguage = storedLanguage;
+  } catch (error) {
+    console.error("Could not read the saved language preference.", error);
+    storageReadFailed = true;
+  }
+
+  let translationLoadFailed = false;
+  try {
+    languageTranslations = await loadTranslations(savedLanguage);
+    currentLanguage = savedLanguage;
+  } catch (error) {
+    console.error(error);
+    languageTranslations = await loadTranslations("de");
+    currentLanguage = "de";
+    translationLoadFailed = true;
+  }
+  if (translationLoadFailed) updateLanguageStatus(languageMessage("languageLoadError"));
+  else if (storageReadFailed) updateLanguageStatus(languageMessage("storageReadError"));
+  updateLanguageMetadata();
+  render();
+}
+
+function localizedSearchTerms(category, group) {
+  const germanTerms = category[group] || [];
+  const translatedTerms = languageTranslations.search &&
+    languageTranslations.search[category.id] &&
+    languageTranslations.search[category.id][group === "search" ? "all" : group];
+  return [...new Set([...germanTerms, ...(translatedTerms || [])])];
+}
+
+function localizedSpecialSearchTerms(key) {
+  const terms = languageTranslations.search && languageTranslations.search.special &&
+    languageTranslations.search.special[key];
+  return terms || [];
+}
+
 function donationStatusLabel(status) {
   const labels = {
     accepted: "Aktuell angenommen",
@@ -150,27 +275,33 @@ function donationStatusType(status) {
 
 function donationCategoryInformation(id) {
   const information = {
-    kleidung: { accepted: ["Winterkleidung für Erwachsene und Kinder"], acceptedNote: "", no: "Sommerbekleidung wird derzeit nicht angenommen." },
-    schuhe: { accepted: ["Winterschuhe"], acceptedNote: "", no: "Andere Schuharten sind in den vorliegenden Angaben zur aktuellen Annahme nicht bestätigt." },
-    hausrat: { accepted: ["Hausratartikel", "Porzellan", "Töpfe und Pfannen", "Hand- und Duschtücher"], acceptedNote: "", no: "Gläser sowie Wein- und Sektgläser werden momentan nicht angenommen." },
-    buecher: { accepted: ["Bücher"], acceptedNote: "", no: "Für Bücher sind keine besonderen Ausschlüsse genannt." },
-    spielzeug: { accepted: ["Spielzeug"], acceptedNote: "", no: "Für Spielzeug sind keine besonderen Ausschlüsse genannt." },
-    moebel: { accepted: [], acceptedNote: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.", no: "Bitte Möbel nicht unangekündigt abgeben." },
-    elektrogeraete: { accepted: [], acceptedNote: "Derzeit werden keine Elektrogeräte angenommen.", no: "Elektrogeräte werden nicht angenommen." },
-    dekoration: { accepted: ["Dekoartikel"], acceptedNote: "", no: "Weitere Ausschlüsse für Dekoartikel sind nicht bestätigt." },
-    medien: { accepted: [], acceptedNote: "Musik und Filme gibt es im Sortiment. Ob CDs, DVDs und Schallplatten aktuell als Spende angenommen werden, ist nicht bestätigt.", no: "Besondere Ausschlüsse für Medien sind nicht bestätigt." }
+    kleidung: { accepted: ["Winterjacken", "Daunenjacken", "Steppjacken", "Winterpullover", "Schneeanzüge"], acceptedSummary: ["Winterkleidung für Erwachsene und Kinder"], acceptedNote: "", no: "Sommerbekleidung wird derzeit nicht angenommen." },
+    schuhe: { accepted: ["Winterstiefel", "Winterboots", "Schneestiefel", "gefütterte Schuhe", "Thermostiefel"], acceptedSummary: ["Winterschuhe"], acceptedNote: "", no: "Andere Schuharten sind in den vorliegenden Angaben zur aktuellen Annahme nicht bestätigt." },
+    hausrat: { accepted: ["Porzellan", "Töpfe", "Pfannen", "Handtücher", "Duschtücher"], acceptedSummary: ["Hausratartikel", "Porzellan", "Töpfe und Pfannen", "Hand- und Duschtücher"], acceptedNote: "", no: "Gläser sowie Wein- und Sektgläser werden momentan nicht angenommen." },
+    buecher: { accepted: ["Romane", "Krimis", "Kinderbücher", "Sachbücher", "Kochbücher"], acceptedNote: "", no: "Für Bücher sind keine besonderen Ausschlüsse genannt." },
+    spielzeug: { accepted: ["Kuscheltiere", "Puppen", "Bausteine", "Puzzle", "Brettspiele"], acceptedNote: "", no: "Für Spielzeug sind keine besonderen Ausschlüsse genannt." },
+    moebel: { accepted: [], examples: ["Sofa", "Sessel", "Stühle", "Esstisch", "Schrank"], examplesHeading: "Möbelbeispiele", examplesNote: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.", acceptedNote: "Möbelspenden bitte vorab mit Fotos per E-Mail anfragen.", no: "Bitte Möbel nicht unangekündigt abgeben." },
+    elektrogeraete: { accepted: [], examples: ["Kaffeemaschine", "Mikrowelle", "Wasserkocher", "Toaster", "Staubsauger"], examplesHeading: "Nicht angenommen", examplesNote: "Elektrogeräte werden nicht angenommen. Beispiele:", acceptedNote: "Derzeit werden keine Elektrogeräte angenommen.", no: "Elektrogeräte werden nicht angenommen." },
+    dekoration: { accepted: ["Vasen", "Kerzen", "Bilderrahmen", "Spiegel", "Figuren"], acceptedNote: "", no: "Weitere Ausschlüsse für Dekoartikel sind nicht bestätigt." },
+    medien: { accepted: ["Musik", "Filme", "CDs", "DVDs", "Schallplatten"], acceptedNote: "", no: "Besondere Ausschlüsse für Medien sind nicht bestätigt." }
   };
   return information[id];
 }
 
-function donationInformationGrid(info) {
-  const accepted = info.accepted.length
-    ? `<p>Zum Beispiel:</p><ul class="fact-list">${info.accepted.map(item => `<li>${item}</li>`).join("")}</ul>`
+function donationInformationGrid(info, categoryId) {
+  const examples = info.accepted.length ? info.accepted : info.examples || [];
+  const examplesHeading = info.examplesHeading || "Geeignete Spenden";
+  const examplesNote = info.examplesNote || (info.accepted.length ? "Zum Beispiel:" : info.acceptedNote);
+  const accepted = examples.length
+    ? `<p>${examplesNote}</p><ul class="fact-list">${examples.map(item => `<li>${item}</li>`).join("")}</ul>`
     : `<p>${info.acceptedNote}</p>`;
+  const clothingQuantityNote = categoryId === "kleidung"
+    ? '<p>Bei größeren Mengen an Kleidung wenden Sie sich bitte telefonisch an unser Spendenlager. Sie erreichen uns montags bis freitags von 8:30 bis 16 Uhr unter <a href="tel:+492216889997">0221 16889997</a>.</p>'
+    : "";
   return `<div class="detail-columns donation-information-grid">
-    <section class="card"><h2>Geeignete Spenden</h2>${accepted}</section>
+    <section class="card"><h2>${examplesHeading}</h2>${accepted}</section>
     <section class="card"><h2>Was wird nicht angenommen?</h2><p>${info.no}</p></section>
-    <section class="card"><h2>Zustand & Abgabe</h2><p>Spenden müssen gut erhalten, sauber und vollständig sein.</p><p>Pro Spende: ein blauer Sack oder eine Umzugskiste.</p></section>
+    <section class="card"><h2>Zustand & Abgabe</h2><p>Spenden müssen gut erhalten, sauber und vollständig sein.</p><p>Pro Spende: ein blauer Sack oder eine Umzugskiste.</p>${clothingQuantityNote}</section>
     <section class="card"><h2>Wo abgeben?</h2><p>Spenden dürfen nur während der jeweiligen Öffnungszeiten abgegeben werden: in den fünf fairstores oder im Spendenlager in Poll.</p><a href="#/standorte">Standorte ansehen</a></section>
   </div>`;
 }
@@ -186,7 +317,7 @@ function donationSummaryCard(category, info, title, headingTag, showCategoryLink
     ? "<p>Spenden dürfen nur während der jeweiligen Öffnungszeiten abgegeben werden.</p>"
     : "";
   const moreLink = showCategoryLink
-    ? `<a class="search-result-more" href="#/spenden/${category.id}">Alle Hinweise zur Kategorie ${category.title}</a>`
+    ? `<a class="search-result-more" href="#/spenden/${category.id}">Alle Hinweise zur Kategorie <span>${category.title}</span></a>`
     : "";
   return `<article class="search-result-card donation-summary-card">
     ${image}
@@ -329,6 +460,41 @@ function pageHome() {
   `;
 }
 
+function pageAbout() {
+  return `${pageHero("hero--about", "fairstore Köln", "Über fairstore", "Der fairstore ist ein Secondhand-Kaufhaus in Köln, in dem du einkaufen und Sachspenden abgeben kannst.")}
+    <a class="back-link" href="#/">← Zur Startseite</a>
+    <section class="section-block" aria-label="Über fairstore">
+      <div class="section-heading"><h2>Was uns ausmacht</h2></div>
+      <div class="grid grid-three">
+        <article class="card">
+          <h3>Nachhaltig in Köln</h3>
+          <p>Warenspenden aus dem Kölner Raum werden in den fairstores für Kölner angeboten. Die Wiederverwendung schont Ressourcen.</p>
+        </article>
+        <article class="card">
+          <h3>Faire Chancen</h3>
+          <p>Als Inklusionsbetrieb beschäftigt fairstore seit 2011 Menschen mit Schwerbehinderung und Menschen, die nach längerer Arbeitslosigkeit eine neue Perspektive suchen.</p>
+          <p>Unsere Mitarbeitenden probieren sich bei uns aus, finden ihren Weg und haben Spaß an ihrer Tätigkeit.</p>
+        </article>
+        <article class="card">
+          <h3>Gerechte Preise</h3>
+          <p>Secondhandware gibt es zu günstigen Preisen. Mit der faircard erhalten Menschen mit nachweislich geringem Einkommen je nach Ware bis zu 30 % Rabatt.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="about-assortment-heading">
+      <div class="section-heading"><h2 id="about-assortment-heading">Entdecke unser Sortiment</h2></div>
+      <p>Unser Secondhandkaufhaus bietet alles, was das Herz begehrt: Bei uns findest du Bekleidung, Spielzeug, Dekoartikel, Hausrat und Heimtextilien. Außerdem gibt es Bücher, Musik, Filme, Taschen, Koffer, Rucksäcke und Möbel. Komm bei uns vorbei. Wir freuen uns auf deinen Besuch.</p>
+    </section>
+    <section class="section-block card" aria-label="faircard">
+      <h2>Die faircard – fair einkaufen für alle.</h2>
+      <p>Die faircard bietet Einkaufsvorteile in allen fünf fairstores.</p>
+      <p>Bis zu 3 % Rabatt für alle Kund:innen</p>
+      <p>Bis zu 30 % Rabatt mit Nachweis</p>
+      <a class="button" href="#/faircard">faircard entdecken</a>
+    </section>
+    <p class="section-block"><a href="https://www.diakonie-michaelshoven.de/fileadmin/default/downloads/angebote/weitere-angebote/fairstore-altarfalz.pdf" target="_blank" rel="noopener noreferrer">fairstore-Broschüre als PDF ansehen</a></p>`;
+}
+
 function pageDonations() {
   return `${pageHero("hero--donations", "Spenden", "Was kann ich spenden?", "Finde heraus, welche Spenden aktuell angenommen werden.")}
     <a class="back-link" href="#/">← Zur Startseite</a>
@@ -350,10 +516,11 @@ function pageDonationCategory(id) {
   const info = donationCategoryInformation(id);
   let summary = donationSearchDetails(category, category.search[0]);
   if (category.status === "partial") {
+    const acceptedSummary = info.acceptedSummary || info.accepted;
     summary = {
       status: category.status,
       label: donationStatusLabel(category.status),
-      message: `Aktuell angenommen: ${info.accepted.join(", ")}. ${info.no}`,
+      message: `<span>Aktuell angenommen:</span> ${acceptedSummary.map(item => `<span>${item}</span>`).join(", ")}. <span>${info.no}</span>`,
       dropoff: "Bitte frage vor der Abgabe beim fairstore nach, wenn dein Gegenstand hier nicht ausdrücklich als angenommen aufgeführt ist. Eine Abgabe ist nur während der Öffnungszeiten möglich."
     };
   } else {
@@ -361,11 +528,15 @@ function pageDonationCategory(id) {
     summary.label = donationStatusLabel(category.status);
   }
   return `<a class="back-link" href="#/spenden">← Zurück zu Spenden</a>
-    <p class="eyebrow">Spenden · ${category.title}</p>
+    <p class="eyebrow"><span>Spenden</span> · <span>${category.title}</span></p>
     <div class="donation-result-group">
       ${donationSummaryCard(category, summary, `${category.title} spenden`, "h1", false)}
-      ${donationInformationGrid(info)}
-    </div>`;
+      ${donationInformationGrid(info, category.id)}
+    </div>
+    <section class="section-block donation-categories" aria-labelledby="more-donation-categories">
+      <div class="section-heading"><h2 id="more-donation-categories">Weitere Spendenkategorien</h2></div>
+      <div class="category-grid">${categories.filter(item => item.id !== category.id).map(categoryCard).join("")}</div>
+    </section>`;
 }
 
 function pageDonationConditions() {
@@ -420,8 +591,8 @@ function pageFaircard() {
         <li>Antrag und Kopie des Nachweises per E-Mail oder Post einreichen.</li>
         <li>Die faircard wird laut den vorliegenden Angaben zeitnah zugeschickt.</li>
       </ol>
-    </section>
-    <div class="action-row section-block"><a class="button" href="#/faircard/beantragen">faircard beantragen</a></div>`;
+      <a class="button faircard-application-button" href="#/faircard/beantragen">faircard beantragen</a>
+    </section>`;
 }
 
 function pageFaircardCheck() {
@@ -532,9 +703,9 @@ function pageLegal(name) {
     <section class="card section-block" aria-labelledby="datenschutz-verantwortliche">
       <h2 id="datenschutz-verantwortliche">Verantwortliche</h2>
       <address>
-        Sarah Nachname
-         Str. x, 
-        PLZ Stadt
+        <span>Sarah Nachname</span>
+        <span>Str. x,</span>
+        <span>PLZ Stadt</span>
       </address>
       <p>E-Mail: e-mail</p>
       <p>Diese Website ist ein eigenständiges Studierendenprojekt und wird nicht von der Diakonie Michaelshoven als offizielle Website betrieben.</p>
@@ -555,7 +726,7 @@ function pageLegal(name) {
     <section class="card section-block" aria-labelledby="datenschutz-formulare">
       <h2 id="datenschutz-formulare">Such- und Prüf-Funktionen</h2>
       <p>Die Suchfunktion für Spenden sowie die Auswahlfelder zur Spenden- und faircard-Prüfung werden ausschließlich in deinem Browser verarbeitet. Die eingegebenen Suchbegriffe und Auswahlwerte werden nach dem geprüften Projektcode nicht an die Betreiberin übertragen und von dieser Website nicht dauerhaft gespeichert.</p>
-      <p>Der Projektcode setzt keine Cookies und verwendet weder Local Storage noch Analyse- oder Trackingdienste. Es sind keine externen Schriftarten, Karten oder sonstigen Inhalte eingebettet. Diese Aussage betrifft den Website-Code; eine eigenständige Verarbeitung durch den Hostinganbieter bleibt davon unberührt.</p>
+      <p>Der Projektcode setzt keine Cookies und verwendet Local Storage ausschließlich zum Speichern der Sprachauswahl. Analyse- oder Trackingdienste werden nicht eingesetzt. Es sind keine externen Schriftarten, Karten oder sonstigen Inhalte eingebettet. Diese Aussage betrifft den Website-Code; eine eigenständige Verarbeitung durch den Hostinganbieter bleibt davon unberührt.</p>
       <p>Die Website verlangt keine personenbezogenen Angaben für ihre Such- und Prüffunktionen. Eine automatisierte Entscheidungsfindung oder Profiling im Sinne von Art. 22 DSGVO findet durch diese Funktionen nicht statt.</p>
     </section>
 
@@ -575,11 +746,12 @@ function pageLegal(name) {
     <p class="section-block"><a href="https://www.gesetze-im-internet.de/ttdsg/__25.html" target="_blank" rel="noopener noreferrer">§ 25 TDDDG im Wortlaut</a></p>`;
 }
 
-function render() {
+function render(shouldScroll = true) {
   const route = window.location.hash.replace(/^#\/?/, "");
   const [section = "", sub = ""] = route.split("/");
   let html;
   if (!section) html = pageHome();
+  else if (section === "ueber-fairstore") html = pageAbout();
   else if (section === "spenden" && !sub) html = pageDonations();
   else if (section === "spenden" && sub === "bedingungen") html = pageDonationConditions();
   else if (section === "spenden" && sub === "pruefer") html = pageDonationChecker();
@@ -601,23 +773,23 @@ function render() {
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  translateTree(document.documentElement);
   navigation.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
-  window.scrollTo(0, 0);
+  if (shouldScroll) window.scrollTo(0, 0);
 }
 
 function normalizeDonationSearch(value) {
-  return String(value || "")
-    .toLocaleLowerCase("de")
-    .replace(/ä/g, "a")
-    .replace(/ö/g, "o")
-    .replace(/ü/g, "u")
-    .replace(/ae/g, "a")
-    .replace(/oe/g, "o")
-    .replace(/ue/g, "u")
-    .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+  const locale = currentLanguage === "de-easy" ? "de" : currentLanguage;
+  let normalized = String(value || "")
+    .toLocaleLowerCase(locale)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/ß/g, "ss");
+  if (locale === "de") {
+    normalized = normalized.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+  }
+  return normalized.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
 function donationSearchTermMatches(query, term) {
@@ -629,11 +801,13 @@ function donationSearchTermMatches(query, term) {
   const termTokens = normalizedTerm.split(/\s+/);
   const compactQuery = normalizedQuery.replace(/\s/g, "");
   const compactTerm = normalizedTerm.replace(/\s/g, "");
+  const meaningfulQueryTokens = queryTokens.filter(token => token.length > 1);
 
   return compactTerm.startsWith(compactQuery) ||
     compactQuery.startsWith(compactTerm) ||
-    queryTokens.some(queryToken => queryToken.length > 1 &&
-      termTokens.some(termToken => termToken.startsWith(queryToken)));
+    meaningfulQueryTokens.length > 0 &&
+      meaningfulQueryTokens.every(queryToken =>
+        termTokens.some(termToken => termToken.startsWith(queryToken)));
 }
 
 function exactDonationTerms(query, terms) {
@@ -661,8 +835,28 @@ function matchingDonationTerms(query, terms) {
     : terms.filter(term => donationSearchTermMatches(query, term));
 }
 
+function matchingSpecificDonationTerms(query, terms) {
+  const compactQuery = normalizeDonationSearch(query).replace(/\s/g, "");
+  if (compactQuery.length < 2) return [];
+
+  const exactMatches = exactDonationTerms(query, terms);
+  if (exactMatches.length) return exactMatches;
+
+  const queryTokens = normalizeDonationSearch(query).split(/\s+/).filter(token => token.length > 1);
+  return terms.filter(term => {
+    const normalizedTerm = normalizeDonationSearch(term);
+    const termTokens = normalizedTerm.split(/\s+/);
+    if (termTokens.length === 1) {
+      const compactTerm = normalizedTerm.replace(/\s/g, "");
+      return compactTerm.startsWith(compactQuery) || compactQuery.startsWith(compactTerm);
+    }
+    return termTokens.every(termToken =>
+      queryTokens.some(queryToken => termToken.startsWith(queryToken)));
+  });
+}
+
 function donationSearchDetails(category, query) {
-  if (donationSearchTermMatches(query, "Matratze")) {
+  if (matchingDonationTerms(query, [...localizedSpecialSearchTerms("mattress"), "Matratze"]).length) {
     return {
       status: "rejected",
       label: donationStatusLabel("rejected"),
@@ -670,7 +864,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (donationSearchTermMatches(query, "Hygieneartikel")) {
+  if (matchingDonationTerms(query, [...localizedSpecialSearchTerms("hygiene"), "Hygieneartikel"]).length) {
     return {
       status: "unknown",
       label: "Noch nicht bestätigt",
@@ -694,7 +888,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (category.id === "hausrat" && matchingDonationTerms(query, category.rejectedSearchTerms).length) {
+  if (category.id === "hausrat" && matchingSpecificDonationTerms(query, localizedSearchTerms(category, "rejectedSearchTerms")).length) {
     return {
       status: "rejected",
       label: donationStatusLabel("rejected"),
@@ -702,7 +896,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (category.id === "kleidung" && matchingDonationTerms(query, category.rejectedSearchTerms).length) {
+  if (category.id === "kleidung" && matchingSpecificDonationTerms(query, localizedSearchTerms(category, "rejectedSearchTerms")).length) {
     return {
       status: "rejected",
       label: donationStatusLabel("rejected"),
@@ -710,15 +904,15 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte nicht abgeben."
     };
   }
-  if (category.id === "kleidung" && !matchingDonationTerms(query, category.acceptedSearchTerms).length) {
+  if (category.id === "kleidung" && !matchingSpecificDonationTerms(query, localizedSearchTerms(category, "acceptedSearchTerms")).length) {
     return {
-      status: "unknown",
-      label: "Noch nicht bestätigt",
-      message: "Aktuell wird Winterkleidung angenommen. Für diese konkrete Kleidung ist die Annahme nicht bestätigt.",
-      dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
+      status: "partial",
+      label: donationStatusLabel("partial"),
+      message: "Aktuell angenommen: Winterkleidung für Erwachsene und Kinder. Sommerbekleidung wird derzeit nicht angenommen.",
+      dropoff: "Bitte frage vor der Abgabe beim fairstore nach, wenn dein Gegenstand hier nicht ausdrücklich als angenommen aufgeführt ist. Eine Abgabe ist nur während der Öffnungszeiten möglich."
     };
   }
-  if (category.id === "schuhe" && !matchingDonationTerms(query, category.acceptedSearchTerms).length) {
+  if (category.id === "schuhe" && !matchingSpecificDonationTerms(query, localizedSearchTerms(category, "acceptedSearchTerms")).length) {
     return {
       status: "unknown",
       label: "Noch nicht bestätigt",
@@ -726,7 +920,7 @@ function donationSearchDetails(category, query) {
       dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Angenommene Spenden können in kleinen Mengen (ein Sack oder eine Kiste) in den fünf fairstores oder im Spendenlager Poll abgegeben werden."
     };
   }
-  if (category.id === "hausrat" && !matchingDonationTerms(query, category.acceptedSearchTerms).length) {
+  if (category.id === "hausrat" && !matchingSpecificDonationTerms(query, localizedSearchTerms(category, "acceptedSearchTerms")).length) {
     return {
       status: "unknown",
       label: "Noch nicht bestätigt",
@@ -744,10 +938,10 @@ function donationSearchDetails(category, query) {
   }
   if (category.id === "medien") {
     return {
-      status: "unknown",
-      label: donationStatusLabel("unknown"),
-      message: "Musik und Filme gibt es im Sortiment. Ob CDs, DVDs und Schallplatten aktuell als Spende angenommen werden, ist nicht bestätigt.",
-      dropoff: "Bitte frage vor der Abgabe beim fairstore nach. Eine Annahme dieser Medien ist derzeit nicht bestätigt."
+      status: "accepted",
+      label: donationStatusLabel("accepted"),
+      message: "Musik und Filme werden als Spende angenommen, darunter CDs, DVDs und Schallplatten.",
+      dropoff: "In einem der fünf fairstores oder im Spendenlager Poll. Abgabe in kleinen Mengen (ein Sack oder eine Kiste) während der Öffnungszeiten."
     };
   }
   return {
@@ -762,11 +956,13 @@ function showDonationResults(query) {
   const container = document.querySelector("#search-results");
   const input = document.querySelector("#donation-query");
   const categoryGrid = document.querySelector("#category-grid");
+  const categorySection = document.querySelector("#donation-categories");
   if (!container) return;
   const normalized = String(query || "").trim();
   if (!normalized) {
     container.innerHTML = "";
     if (input) input.dataset.status = "";
+    if (categorySection) categorySection.hidden = false;
     if (categoryGrid) categoryGrid.querySelectorAll(".category-card").forEach(card => {
       card.hidden = false;
     });
@@ -774,25 +970,26 @@ function showDonationResults(query) {
   }
   const exactMatches = categories.map(category => ({
     category,
-    terms: exactDonationTerms(normalized, category.search)
+    terms: exactDonationTerms(normalized, localizedSearchTerms(category, "search"))
   })).filter(match => match.terms.length);
   const matches = exactMatches.length
     ? categories.map(category => ({
       category,
-      terms: exactDonationTerms(normalized, category.search).length
-        ? exactDonationTerms(normalized, category.search)
-        : pluralDonationTerms(normalized, category.search)
+      terms: exactDonationTerms(normalized, localizedSearchTerms(category, "search")).length
+        ? exactDonationTerms(normalized, localizedSearchTerms(category, "search"))
+        : pluralDonationTerms(normalized, localizedSearchTerms(category, "search"))
     })).filter(match => match.terms.length)
     : categories.map(category => ({
       category,
-      terms: matchingDonationTerms(normalized, category.search)
+      terms: matchingDonationTerms(normalized, localizedSearchTerms(category, "search"))
     })).filter(match => match.terms.length);
   const results = matches.length ? matches : [null];
+  if (categorySection) categorySection.hidden = false;
   if (categoryGrid) {
     const matchedIds = new Set(matches.map(match => match.category.id));
     const cards = [...categoryGrid.querySelectorAll(".category-card")];
     cards.forEach(card => {
-      card.hidden = matches.length > 0 && matchedIds.has(card.dataset.categoryId);
+      card.hidden = matchedIds.has(card.dataset.categoryId);
     });
   }
   if (input) {
@@ -802,13 +999,14 @@ function showDonationResults(query) {
   container.innerHTML = `<div class="search-results-list">${results.map(match => {
     const category = match && match.category;
     const info = donationSearchDetails(category, normalized);
-    const title = category ? category.title : "Keine passende Kategorie gefunden";
+    const title = category ? `${category.title} spenden` : "Keine passende Kategorie gefunden";
     const detailInfo = category ? donationCategoryInformation(category.id) : null;
     return `<div class="donation-result-group">
       ${donationSummaryCard(category, info, title, "h2", Boolean(category))}
-      ${detailInfo ? donationInformationGrid(detailInfo) : ""}
+      ${detailInfo ? donationInformationGrid(detailInfo, category.id) : ""}
     </div>`;
   }).join("")}</div>`;
+  translateTree(container);
 }
 
 function donationResult(data) {
@@ -850,8 +1048,9 @@ function donationResult(data) {
   const quantityNote = data.get("quantity") === "more"
     ? "<p>Beachte: Pro Spende ist ein blauer Sack oder eine Umzugskiste vorgesehen.</p>"
     : "";
-  result.innerHTML = `<h3>${title}</h3><p>${message}</p><p>Nächster Schritt: ${next}</p>${quantityNote}<p><a href="#/spenden/${categoryId}">Alle Hinweise zu ${category.title}</a></p>`;
+  result.innerHTML = `<h3>${title}</h3><p>${message}</p><p><span>Nächster Schritt:</span> <span>${next}</span></p>${quantityNote}<p><a href="#/spenden/${categoryId}"><span>Alle Hinweise zu</span> ${category.title}</a></p>`;
   result.hidden = false;
+  translateTree(result);
 }
 
 function faircardResult(proof) {
@@ -873,6 +1072,7 @@ function faircardResult(proof) {
     result.innerHTML = `<h3>Möglicher Nachweis</h3><p>${known[proof]}</p><p>Die Auswahl bestätigt keinen individuellen Anspruch. Frage an der Kasse nach oder sende eine Kopie des aktuell gültigen Nachweises mit dem Antrag ein.</p><a href="#/faircard/beantragen">Antrag und Einreichung</a>`;
   }
   result.hidden = false;
+  translateTree(result);
 }
 
 app.addEventListener("submit", event => {
@@ -907,4 +1107,40 @@ window.addEventListener("hashchange", () => {
   document.querySelector("#app").focus({ preventScroll: true });
 });
 if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-render();
+
+languagePicker.addEventListener("click", async event => {
+  const button = event.target.closest("[data-language]");
+  if (!button) return;
+  const selectedLanguage = button.dataset.language;
+  const searchQuery = document.querySelector("#donation-query")?.value || "";
+  updateLanguageStatus("");
+
+  try {
+    languageTranslations = await loadTranslations(selectedLanguage);
+    currentLanguage = selectedLanguage;
+    updateLanguageMetadata();
+    render(false);
+    if (searchQuery) {
+      const input = document.querySelector("#donation-query");
+      input.value = searchQuery;
+      showDonationResults(searchQuery);
+    }
+    try {
+      localStorage.setItem("fairstore-language", selectedLanguage);
+    } catch (error) {
+      console.error("Could not save the selected language.", error);
+      updateLanguageStatus(languageMessage("storageWriteError"));
+    }
+  } catch (error) {
+    console.error(error);
+    languageTranslations = await loadTranslations("de");
+    currentLanguage = "de";
+    updateLanguageMetadata();
+    render(false);
+    updateLanguageStatus(languageMessage("languageLoadError"));
+  }
+  languagePicker.open = false;
+  languagePicker.querySelector("summary").focus();
+});
+
+initializeLanguage();

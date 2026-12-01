@@ -20,8 +20,28 @@
         <a href="#/spenden" data-route="/spenden">Spenden</a>
         <a href="#/faircard" data-route="/faircard">faircard</a>
         <a href="#/standorte" data-route="/standorte">Standorte</a>
-        <a href="#/faq" data-route="/faq">FAQ / Hilfe</a>
       </nav>
+      <details class="language-picker" id="language-picker">
+        <summary aria-label="Sprache wählen" title="Sprache wählen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+          </svg>
+          <span class="sr-only">Sprache wählen</span>
+        </summary>
+        <div class="language-options" role="group" aria-label="Sprache auswählen">
+          <button class="language-option" type="button" data-language="de" lang="de" aria-pressed="true">Deutsch</button>
+          <button class="language-option" type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+          <button class="language-option" type="button" data-language="tr" lang="tr" aria-pressed="false">Türkçe</button>
+          <button class="language-option" type="button" data-language="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button>
+          <button class="language-option" type="button" data-language="uk" lang="uk" aria-pressed="false">Українська</button>
+          <button class="language-option" type="button" data-language="fr" lang="fr" aria-pressed="false">Français</button>
+          <button class="language-option" type="button" data-language="de-easy" lang="de">Deutsch – Einfache Sprache</button>
+          <p class="language-fallback-note">Fehlende Übersetzungen werden auf Deutsch angezeigt.</p>
+          <p class="language-fallback-note">Einige Texte sind zur manuellen Prüfung markiert.</p>
+          <p class="language-status" id="language-status" role="status" aria-live="polite" hidden></p>
+        </div>
+      </details>
     </header>
     <nav class="mobile-tab-bar" aria-label="App-Navigation">
       <a href="#/" data-route="/" aria-label="Start">
@@ -45,7 +65,7 @@
       <div id="app-root"></div>
     </main>
     <footer class="site-footer">
-      <a href="https://www.diakonie-michaelshoven.de/angebote/weitere-angebote/fairstore" target="_blank" rel="noopener noreferrer">Über fairstore</a>
+      <a href="#/ueber-fairstore">Über fairstore</a>
       <a href="mailto:fairstore@michaelshoven.de">Kontakt</a>
       <a href="#/impressum">Impressum</a>
       <a href="#/datenschutz">Datenschutz</a>
