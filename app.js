@@ -92,7 +92,7 @@ const categories = [
     ]
   },
   {
-    id: "elektrogeraete", title: "Elektrogeräte", icon: "plug", image: "images/fairestore.jpg",
+    id: "elektrogeraete", title: "Elektrogeräte", icon: "plug", image: "images/elektrogeräte.jpg",
     status: "rejected", summary: "",
     search: [
       "Elektrogeräte", "Elektronik", "Haushaltsgeräte", "Küchengeräte", "Kaffeemaschine", "Kaffeevollautomat", "Wasserkocher", "Toaster", "Mikrowelle", "Mixer", "Handmixer", "Standmixer", "Pürierstab", "Küchenmaschine", "Föhn", "Haartrockner", "Lockenstab", "Glätteisen", "Bügeleisen", "Staubsauger", "Ventilator", "Heizlüfter", "Nähmaschine", "Radio", "Stereoanlage", "Lautsprecher", "CD-Player", "DVD-Player", "Plattenspieler", "Fernseher", "Computer", "PC", "Laptop", "Drucker", "Tastatur", "Maus", "Kopfhörer", "Headset", "Ladegeräte", "Spielkonsolen", "Digitalkamera", "Handy", "Smartphone", "Tablet",
@@ -437,7 +437,10 @@ function pageHome() {
     </a>
   </div>
   <section class="section-block home-about" aria-labelledby="home-about-heading">
-    <div class="home-about-banner"><h2 id="home-about-heading">Über fairstore</h2></div>
+    <div class="home-about-banner">
+      <h2 id="home-about-heading">Über fairstore</h2>
+      <p>Mehr als Secondhand – nachhaltig, sozial und fair.</p>
+    </div>
     <div class="grid grid-three">
       <article class="card">
         <h3>Nachhaltig in Köln</h3>
@@ -580,7 +583,7 @@ function pageFaircard() {
     </div>
     <div class="detail-columns">
       <section class="card"><h2>Wer kann sie bekommen?</h2><p>Alle Kund:innen können die faircard erhalten. Für den höheren Rabatt wird ein Nachweis über geringes Einkommen benötigt. Auch Student:innen können sie mit Student:innenausweis erhalten.</p></section>
-      <section class="card"><h2>Nachweise</h2><ul class="fact-list"><li>Köln-Pass</li><li>Bewilligungsbescheid (ALG I, ALG II, Sozialgeld)</li><li>BAföG-/BAB-Bescheid</li><li>Wohngeldbescheid</li><li>Bescheid über Kindergeldzuschlag</li><li>Einkommensnachweis (Gehalt, Rente, Ausbildung)</li><li>Student:innenausweis</li></ul></section>
+      <section class="card proof-card"><h2>Nachweise</h2><ul class="fact-list"><li>Köln-Pass</li><li>Bewilli&shy;gungs&shy;bescheid (ALG I, ALG II, Sozial&shy;geld)</li><li>BAföG-/BAB-Bescheid</li><li>Wohngeld&shy;bescheid</li><li>Bescheid über Kinder&shy;geld&shy;zuschlag</li><li>Einkommens&shy;nachweis (Gehalt, Rente, Ausbildung)</li><li>Student:innen&shy;ausweis</li></ul></section>
     </div>
     <section class="faircard-application section-block" aria-labelledby="faircard-application-heading">
       <h2 id="faircard-application-heading">faircard beantragen</h2>

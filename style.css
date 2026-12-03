@@ -405,6 +405,13 @@ p:last-child {
   text-align: left;
 }
 
+.card h2,
+.card h3,
+.feature-card h2,
+.category-card h3 {
+  font-size: 1.16rem;
+}
+
 .faircard-tile-image {
   display: block;
   width: 100%;
@@ -492,10 +499,14 @@ p:last-child {
   isolation: isolate;
   display: flex;
   min-height: clamp(170px, 22vw, 260px);
+  flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
   margin-inline: calc(0px - var(--content-gutter));
   margin-bottom: 16px;
   padding: var(--content-gutter);
+  text-align: left;
 }
 
 .home-about-banner::before {
@@ -515,8 +526,12 @@ p:last-child {
   color: #fff;
 }
 
+.home-about-banner p {
+  margin-bottom: 0;
+  color: #fff;
+}
+
 .feature-card h2 {
-  font-size: 1.16rem;
   overflow-wrap: anywhere;
 }
 
@@ -976,12 +991,28 @@ p:last-child {
   text-align: left;
 }
 
+.proof-card {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.proof-card .fact-list,
+.proof-card .fact-list li {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .location-map {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
+}
+
+.location-map + .muted {
+  margin-top: 20px;
 }
 
 .location-map-image {
